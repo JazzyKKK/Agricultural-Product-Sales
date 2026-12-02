@@ -1,0 +1,227 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="C5RBs43oDa-KdzZeNtuy" name="第 1 页">
+    <mxGraphModel dx="3810" dy="2035" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="WIyWlLk6GJQsqaUBKTNV-0" />
+        <mxCell id="WIyWlLk6GJQsqaUBKTNV-1" parent="WIyWlLk6GJQsqaUBKTNV-0" />
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-0" parent="WIyWlLk6GJQsqaUBKTNV-1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;align=center;verticalAlign=top;spacing=6;fontSize=12;strokeWidth=3;shape=swimlane;fontStyle=0;startSize=40;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;" value="&lt;b&gt;&lt;font style=&quot;font-size: 16px;&quot;&gt;顾客&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="118" width="160" x="-120" y="346" as="geometry">
+            <mxRectangle height="40" width="70" x="177.4" y="677" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-95" parent="8-7edPW-yEbnKJz0ZCOv-0" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="顾客编号 : String" vertex="1">
+          <mxGeometry height="26" width="160" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-96" parent="8-7edPW-yEbnKJz0ZCOv-0" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="姓名 : String" vertex="1">
+          <mxGeometry height="26" width="160" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-97" parent="8-7edPW-yEbnKJz0ZCOv-0" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="联系方式 : String" vertex="1">
+          <mxGeometry height="26" width="160" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-1" parent="WIyWlLk6GJQsqaUBKTNV-1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;align=center;verticalAlign=top;spacing=6;fontSize=12;strokeWidth=3;shape=swimlane;fontStyle=0;startSize=39;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;strokeColor=default;fontFamily=Helvetica;fontColor=default;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;&lt;b style=&quot;&quot;&gt;管理员&lt;/b&gt;&lt;br&gt;&lt;/font&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="117" width="160" x="920" y="333.5" as="geometry">
+            <mxRectangle height="60" width="100" x="688" y="631" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-98" parent="8-7edPW-yEbnKJz0ZCOv-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="管理员编号 : String" vertex="1">
+          <mxGeometry height="26" width="160" y="39" as="geometry" />
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-99" parent="8-7edPW-yEbnKJz0ZCOv-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="姓名 : String" vertex="1">
+          <mxGeometry height="26" width="160" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-100" parent="8-7edPW-yEbnKJz0ZCOv-1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="账号 : String" vertex="1">
+          <mxGeometry height="26" width="160" y="91" as="geometry" />
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-3" parent="WIyWlLk6GJQsqaUBKTNV-1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;align=center;verticalAlign=top;spacing=6;fontSize=12;strokeWidth=3;shape=swimlane;fontStyle=0;startSize=40;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;" value="&lt;b&gt;&lt;font style=&quot;font-size: 16px;&quot;&gt;预约&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="144" width="160" x="280" y="320" as="geometry">
+            <mxRectangle height="40" width="80" x="340" y="939.67" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-126" parent="8-7edPW-yEbnKJz0ZCOv-3" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="预约编号 : String&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="26" width="160" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-127" parent="8-7edPW-yEbnKJz0ZCOv-3" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="用餐时间 : DateTime&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="26" width="160" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-129" parent="8-7edPW-yEbnKJz0ZCOv-3" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="人数 : Integer" vertex="1">
+          <mxGeometry height="26" width="160" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-128" parent="8-7edPW-yEbnKJz0ZCOv-3" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="状态 : String" vertex="1">
+          <mxGeometry height="26" width="160" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-4" parent="WIyWlLk6GJQsqaUBKTNV-1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;align=center;verticalAlign=top;spacing=6;fontSize=12;strokeWidth=3;shape=swimlane;fontStyle=0;startSize=40;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;" value="&lt;b&gt;&lt;font style=&quot;font-size: 16px;&quot;&gt;菜品&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="144" width="160" x="920" y="602" as="geometry" />
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-140" parent="8-7edPW-yEbnKJz0ZCOv-4" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="名称 : String" vertex="1">
+          <mxGeometry height="26" width="160" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-139" parent="8-7edPW-yEbnKJz0ZCOv-4" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="菜品编号 : String" vertex="1">
+          <mxGeometry height="26" width="160" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-141" parent="8-7edPW-yEbnKJz0ZCOv-4" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="价格 : Decimal&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="26" width="160" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-142" parent="8-7edPW-yEbnKJz0ZCOv-4" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="可用状态 : String" vertex="1">
+          <mxGeometry height="26" width="160" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-5" parent="WIyWlLk6GJQsqaUBKTNV-1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;align=center;verticalAlign=top;spacing=6;fontSize=12;strokeWidth=3;shape=swimlane;fontStyle=0;startSize=40;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;" value="&lt;b&gt;&lt;font style=&quot;font-size: 16px;&quot;&gt;订单&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="118" width="160" x="600" y="906" as="geometry" />
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-130" parent="8-7edPW-yEbnKJz0ZCOv-5" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="订单编号 : String&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="26" width="160" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-131" parent="8-7edPW-yEbnKJz0ZCOv-5" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="提交时间 : DateTime&lt;div&gt;&lt;br/&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="26" width="160" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-132" parent="8-7edPW-yEbnKJz0ZCOv-5" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="状态 : String" vertex="1">
+          <mxGeometry height="26" width="160" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-6" parent="WIyWlLk6GJQsqaUBKTNV-1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;align=center;verticalAlign=top;spacing=6;fontSize=12;strokeWidth=3;shape=swimlane;fontStyle=0;startSize=38;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;" value="&lt;b&gt;&lt;font style=&quot;font-size: 16px;&quot;&gt;订单明细&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="90" width="160" x="920" y="919" as="geometry" />
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-136" parent="8-7edPW-yEbnKJz0ZCOv-6" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="明细编号 : String" vertex="1">
+          <mxGeometry height="26" width="160" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-137" parent="8-7edPW-yEbnKJz0ZCOv-6" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="数量 : Integer" vertex="1">
+          <mxGeometry height="26" width="160" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-7" parent="WIyWlLk6GJQsqaUBKTNV-1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;align=center;verticalAlign=top;spacing=6;fontSize=12;strokeWidth=3;shape=swimlane;fontStyle=0;startSize=38;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;" value="&lt;b&gt;&lt;font style=&quot;font-size: 16px;&quot;&gt;评价&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="116" width="160" x="-120" y="906" as="geometry" />
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-133" parent="8-7edPW-yEbnKJz0ZCOv-7" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="评价编号 : String" vertex="1">
+          <mxGeometry height="26" width="160" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-134" parent="8-7edPW-yEbnKJz0ZCOv-7" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="内容 : String" vertex="1">
+          <mxGeometry height="26" width="160" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-135" parent="8-7edPW-yEbnKJz0ZCOv-7" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="时间 : DateTime" vertex="1">
+          <mxGeometry height="26" width="160" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-8" parent="WIyWlLk6GJQsqaUBKTNV-1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;align=center;verticalAlign=top;spacing=6;fontSize=12;strokeWidth=3;shape=swimlane;fontStyle=0;startSize=38;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;" value="&lt;b&gt;&lt;font style=&quot;font-size: 16px;&quot;&gt;留言&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="116" width="160" x="-120" y="746" as="geometry" />
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-123" parent="8-7edPW-yEbnKJz0ZCOv-8" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="留言编号 : String" vertex="1">
+          <mxGeometry height="26" width="160" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-124" parent="8-7edPW-yEbnKJz0ZCOv-8" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="内容 : String" vertex="1">
+          <mxGeometry height="26" width="160" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-125" parent="8-7edPW-yEbnKJz0ZCOv-8" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="时间 : DateTime" vertex="1">
+          <mxGeometry height="26" width="160" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-9" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="8-7edPW-yEbnKJz0ZCOv-0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;fillColor=none;strokeWidth=3;" target="8-7edPW-yEbnKJz0ZCOv-3" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;发起 [1 : 0..*]&lt;/font&gt;">
+          <mxGeometry relative="1" y="20" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="160" y="386" />
+              <mxPoint x="160" y="386" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-10" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="8-7edPW-yEbnKJz0ZCOv-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;fillColor=none;strokeWidth=3;" target="8-7edPW-yEbnKJz0ZCOv-3" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;被预约 [1 : 0..*]&lt;/font&gt;">
+          <mxGeometry relative="1" y="-26" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="660" y="386" />
+              <mxPoint x="660" y="386" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-11" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="8-7edPW-yEbnKJz0ZCOv-0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;fillColor=none;strokeWidth=3;" target="8-7edPW-yEbnKJz0ZCOv-5" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;创建 [1 : 0..*]&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.037" y="20" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="160" y="426" />
+              <mxPoint x="160" y="586" />
+              <mxPoint x="640" y="586" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-12" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="8-7edPW-yEbnKJz0ZCOv-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;fillColor=none;strokeWidth=3;" target="8-7edPW-yEbnKJz0ZCOv-5" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;对应 [1 : 0..*]&lt;/font&gt;">
+          <mxGeometry relative="1" x="0.0045" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="720" y="686" />
+              <mxPoint x="720" y="686" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-13" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="8-7edPW-yEbnKJz0ZCOv-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;fillColor=none;strokeWidth=3;" target="8-7edPW-yEbnKJz0ZCOv-2" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;维护 [0..* : 0..*]&lt;/font&gt;">
+          <mxGeometry relative="1" y="-26" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1080" y="388" />
+              <mxPoint x="1080" y="388" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-14" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="8-7edPW-yEbnKJz0ZCOv-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;fillColor=none;strokeWidth=3;" target="8-7edPW-yEbnKJz0ZCOv-4" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;维护 [0..* : 0..*]&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-15" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="8-7edPW-yEbnKJz0ZCOv-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=diamond;startFill=1;fillColor=none;strokeWidth=3;" target="8-7edPW-yEbnKJz0ZCOv-6" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;包含 [1 : 1..*]&lt;/font&gt;">
+          <mxGeometry relative="1" y="19" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="940" y="986" />
+              <mxPoint x="940" y="986" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-16" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="8-7edPW-yEbnKJz0ZCOv-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;fillColor=none;strokeWidth=3;" target="8-7edPW-yEbnKJz0ZCOv-6" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;被选购 [1 : 0..*]&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.0751" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-17" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="8-7edPW-yEbnKJz0ZCOv-0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;fillColor=none;strokeWidth=3;" target="8-7edPW-yEbnKJz0ZCOv-7" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;发表 [1 : 0..*]&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.0476" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="-160" y="406" />
+              <mxPoint x="-160" y="956" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-18" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="8-7edPW-yEbnKJz0ZCOv-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;fillColor=none;strokeWidth=3;" target="8-7edPW-yEbnKJz0ZCOv-7" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;对应 [1 : 0..*]&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.2857" y="20" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="230" y="986" />
+              <mxPoint x="230" y="986" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-19" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="8-7edPW-yEbnKJz0ZCOv-0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;fillColor=none;strokeWidth=3;" target="8-7edPW-yEbnKJz0ZCOv-8" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;发表 [1 : 0..*]&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.0638" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-20" edge="1" parent="WIyWlLk6GJQsqaUBKTNV-1" source="8-7edPW-yEbnKJz0ZCOv-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;fillColor=none;strokeWidth=3;" target="8-7edPW-yEbnKJz0ZCOv-8" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;对应 [1 : 0..*]&lt;/font&gt;">
+          <mxGeometry relative="1" x="-0.4444" y="-20" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="160" y="946" />
+              <mxPoint x="160" y="786" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-2" parent="WIyWlLk6GJQsqaUBKTNV-1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;align=center;verticalAlign=top;spacing=6;fontSize=12;strokeWidth=3;shape=swimlane;fontStyle=0;startSize=40;childLayout=stackLayout;horizontal=1;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;strokeColor=default;fontFamily=Helvetica;fontColor=default;" value="&lt;b&gt;&lt;font style=&quot;font-size: 16px;&quot;&gt;餐位&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="144" width="160" x="600" y="320" as="geometry">
+            <mxRectangle height="110" width="160" x="453" y="552" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-101" parent="8-7edPW-yEbnKJz0ZCOv-2" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="餐位编号 : String" vertex="1">
+          <mxGeometry height="26" width="160" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-102" parent="8-7edPW-yEbnKJz0ZCOv-2" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="名称 : String" vertex="1">
+          <mxGeometry height="26" width="160" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-122" parent="8-7edPW-yEbnKJz0ZCOv-2" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="可容纳人数 : Integer" vertex="1">
+          <mxGeometry height="26" width="160" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="8-7edPW-yEbnKJz0ZCOv-103" parent="8-7edPW-yEbnKJz0ZCOv-2" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="状态 : String" vertex="1">
+          <mxGeometry height="26" width="160" y="118" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

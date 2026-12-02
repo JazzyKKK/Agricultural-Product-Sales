@@ -1,0 +1,281 @@
+<mxfile host="app.diagrams.net" agent="Codex" pages="5">
+  <diagram id="restaurant-screenshot-redraw" name="总体用例图">
+    <mxGraphModel dx="1193" dy="814" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=28;fontStyle=1;fillColor=none;strokeWidth=3;" value="总体用例图" vertex="1">
+          <mxGeometry height="40" width="200" x="500" as="geometry" />
+        </mxCell>
+        <mxCell id="box_res" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeWidth=3;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="" vertex="1">
+          <mxGeometry height="480" width="720" x="235" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="heading_res" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=21;fontStyle=1;fillColor=none;strokeWidth=3;" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;System&lt;/font&gt;" vertex="1">
+          <mxGeometry height="32" width="120" x="780" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="actorL_res" parent="1" style="shape=umlActor;html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=16;fillColor=none;strokeWidth=3;" value="管理员" vertex="1">
+          <mxGeometry height="150" width="75" x="40" y="265" as="geometry" />
+        </mxCell>
+        <mxCell id="actorR_res" parent="1" style="shape=umlActor;html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=16;fillColor=none;strokeWidth=3;" value="顾客" vertex="1">
+          <mxGeometry height="150" width="75" x="1080" y="265" as="geometry" />
+        </mxCell>
+        <mxCell id="seat_state" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeWidth=3;fontSize=15;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;UC1 餐位预定&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="200" x="500" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="X90JAlvu8mgQjqsTESFs-2" edge="1" parent="1" source="reserve" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeWidth=3;endArrow=none;endFill=0;" target="actorL_res">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="reserve" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeWidth=3;fontSize=15;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;UC2 菜品选择&amp;nbsp;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="200" x="500" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="reservation_state" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeWidth=3;fontSize=15;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;UC3 订单管理&amp;nbsp;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="200" x="500" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="X90JAlvu8mgQjqsTESFs-3" edge="1" parent="1" source="handle_reservation" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeWidth=3;endArrow=none;endFill=0;" target="actorR_res">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="handle_reservation" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeWidth=3;fontSize=15;" value="UC4 评价与留言&amp;nbsp;" vertex="1">
+          <mxGeometry height="60" width="200" x="500" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="link1" edge="1" parent="1" source="actorL_res" style="edgeStyle=none;rounded=0;html=1;endArrow=none;startArrow=none;strokeWidth=3;fillColor=none;" target="seat_state" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link2" edge="1" parent="1" source="actorL_res" style="edgeStyle=none;rounded=0;html=1;endArrow=none;startArrow=none;strokeWidth=3;fillColor=none;" target="reservation_state" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link3" edge="1" parent="1" source="actorL_res" style="edgeStyle=none;rounded=0;html=1;endArrow=none;startArrow=none;strokeWidth=3;fillColor=none;" target="handle_reservation" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link5" edge="1" parent="1" source="actorR_res" style="edgeStyle=none;rounded=0;html=1;endArrow=none;startArrow=none;strokeWidth=3;fillColor=none;" target="seat_state" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link6" edge="1" parent="1" source="actorR_res" style="edgeStyle=none;rounded=0;html=1;endArrow=none;startArrow=none;strokeWidth=3;fillColor=none;" target="reserve" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="qhP9qEc_ndZPk4E5rvfQ" name="餐位预定">
+    <mxGraphModel dx="1193" dy="814" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="YCPWWzXmBfwqzcI1-hHt-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeWidth=3;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="" vertex="1">
+          <mxGeometry height="600" width="720" x="240" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="YCPWWzXmBfwqzcI1-hHt-2" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=21;fontStyle=1;fillColor=none;strokeWidth=3;" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;餐位预定模块&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="160" x="300" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="YCPWWzXmBfwqzcI1-hHt-3" parent="1" style="shape=umlActor;html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=16;fillColor=none;strokeWidth=3;" value="管理员" vertex="1">
+          <mxGeometry height="150" width="75" x="40" y="345" as="geometry" />
+        </mxCell>
+        <mxCell id="YCPWWzXmBfwqzcI1-hHt-4" parent="1" style="shape=umlActor;html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=16;fillColor=none;strokeWidth=3;" value="顾客" vertex="1">
+          <mxGeometry height="150" width="75" x="1080" y="345" as="geometry" />
+        </mxCell>
+        <mxCell id="YCPWWzXmBfwqzcI1-hHt-5" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeWidth=3;fontSize=15;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;UC1.2 查询餐位状态&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="200" x="500" y="283" as="geometry" />
+        </mxCell>
+        <mxCell id="YCPWWzXmBfwqzcI1-hHt-6" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeWidth=3;fontSize=15;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;UC1.3 预约餐位&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="200" x="500" y="389" as="geometry" />
+        </mxCell>
+        <mxCell id="YCPWWzXmBfwqzcI1-hHt-8" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeWidth=3;fontSize=15;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;UC1.4 确认预约&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="200" x="500" y="495" as="geometry" />
+        </mxCell>
+        <mxCell id="YCPWWzXmBfwqzcI1-hHt-9" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeWidth=3;fontSize=15;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;UC1.1 发布餐位状态&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="200" x="500" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="YCPWWzXmBfwqzcI1-hHt-10" edge="1" parent="1" source="YCPWWzXmBfwqzcI1-hHt-3" style="edgeStyle=none;rounded=0;html=1;endArrow=none;startArrow=none;strokeWidth=3;fillColor=none;" target="YCPWWzXmBfwqzcI1-hHt-5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="YCPWWzXmBfwqzcI1-hHt-12" edge="1" parent="1" source="YCPWWzXmBfwqzcI1-hHt-3" style="edgeStyle=none;rounded=0;html=1;endArrow=none;startArrow=none;strokeWidth=3;fillColor=none;" target="YCPWWzXmBfwqzcI1-hHt-8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="YCPWWzXmBfwqzcI1-hHt-13" edge="1" parent="1" source="YCPWWzXmBfwqzcI1-hHt-3" style="edgeStyle=none;rounded=0;html=1;endArrow=none;startArrow=none;strokeWidth=3;fillColor=none;" target="YCPWWzXmBfwqzcI1-hHt-9" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="YCPWWzXmBfwqzcI1-hHt-14" edge="1" parent="1" source="YCPWWzXmBfwqzcI1-hHt-4" style="edgeStyle=none;rounded=0;html=1;endArrow=none;startArrow=none;strokeWidth=3;fillColor=none;" target="YCPWWzXmBfwqzcI1-hHt-5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="YCPWWzXmBfwqzcI1-hHt-15" edge="1" parent="1" source="YCPWWzXmBfwqzcI1-hHt-4" style="edgeStyle=none;rounded=0;html=1;endArrow=none;startArrow=none;strokeWidth=3;fillColor=none;" target="YCPWWzXmBfwqzcI1-hHt-6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="stXwMt60OabimDnE2X-D-1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeWidth=3;fontSize=15;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;UC1.4.1 创建订单&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="200" x="500" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="stXwMt60OabimDnE2X-D-3" edge="1" parent="1" source="YCPWWzXmBfwqzcI1-hHt-8" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="stXwMt60OabimDnE2X-D-1" value="&lt;span style=&quot;font-size: 12px;&quot;&gt;&amp;lt;&amp;lt;include&amp;gt;&amp;gt;&lt;/span&gt;">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="500" y="590" as="sourcePoint" />
+            <mxPoint x="660" y="590" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="BEq6Smcz_6B6P5Eo9Huy" name="菜品选择">
+    <mxGraphModel dx="994" dy="678" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ZA7vukZjVUW3QF8tCV99-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeWidth=3;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="" vertex="1">
+          <mxGeometry height="600" width="720" x="240" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="ZA7vukZjVUW3QF8tCV99-2" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=21;fontStyle=1;fillColor=none;strokeWidth=3;" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;菜品选择模块&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="160" x="300" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="7JQAGu4enhrIQGuJ_k30-1" edge="1" parent="1" source="ZA7vukZjVUW3QF8tCV99-3" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;strokeWidth=3;" target="ZA7vukZjVUW3QF8tCV99-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZA7vukZjVUW3QF8tCV99-3" parent="1" style="shape=umlActor;html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=16;fillColor=none;strokeWidth=3;" value="管理员" vertex="1">
+          <mxGeometry height="150" width="75" x="40" y="365" as="geometry" />
+        </mxCell>
+        <mxCell id="ZA7vukZjVUW3QF8tCV99-4" parent="1" style="shape=umlActor;html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=16;fillColor=none;strokeWidth=3;" value="顾客" vertex="1">
+          <mxGeometry height="150" width="75" x="1080" y="365" as="geometry" />
+        </mxCell>
+        <mxCell id="ZA7vukZjVUW3QF8tCV99-5" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeWidth=3;fontSize=15;" value="&lt;span style=&quot;font-size: 16px;&quot;&gt;UC2.2 发布菜品状态&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="200" x="500" y="298" as="geometry" />
+        </mxCell>
+        <mxCell id="ZA7vukZjVUW3QF8tCV99-6" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeWidth=3;fontSize=15;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;UC2.3 查询菜品信息及可用状态&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="300" x="448" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="ZA7vukZjVUW3QF8tCV99-7" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeWidth=3;fontSize=15;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;UC2.4 选择预定菜品&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="200" x="498" y="523" as="geometry" />
+        </mxCell>
+        <mxCell id="ZA7vukZjVUW3QF8tCV99-8" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeWidth=3;fontSize=15;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;UC2.4.1 更新订单明细&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="200" x="498" y="636" as="geometry" />
+        </mxCell>
+        <mxCell id="ZA7vukZjVUW3QF8tCV99-9" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeWidth=3;fontSize=15;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;UC2.1 维护菜品信息&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="200" x="500" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="ZA7vukZjVUW3QF8tCV99-10" edge="1" parent="1" source="ZA7vukZjVUW3QF8tCV99-3" style="edgeStyle=none;rounded=0;html=1;endArrow=none;startArrow=none;strokeWidth=3;fillColor=none;" target="ZA7vukZjVUW3QF8tCV99-5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZA7vukZjVUW3QF8tCV99-13" edge="1" parent="1" source="ZA7vukZjVUW3QF8tCV99-3" style="edgeStyle=none;rounded=0;html=1;endArrow=none;startArrow=none;strokeWidth=3;fillColor=none;" target="ZA7vukZjVUW3QF8tCV99-9" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZA7vukZjVUW3QF8tCV99-15" edge="1" parent="1" source="ZA7vukZjVUW3QF8tCV99-4" style="edgeStyle=none;rounded=0;html=1;endArrow=none;startArrow=none;strokeWidth=3;fillColor=none;" target="ZA7vukZjVUW3QF8tCV99-6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZA7vukZjVUW3QF8tCV99-16" edge="1" parent="1" source="ZA7vukZjVUW3QF8tCV99-4" style="edgeStyle=none;rounded=0;html=1;endArrow=none;startArrow=none;strokeWidth=3;fillColor=none;" target="ZA7vukZjVUW3QF8tCV99-7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7JQAGu4enhrIQGuJ_k30-3" edge="1" parent="1" source="ZA7vukZjVUW3QF8tCV99-7" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="ZA7vukZjVUW3QF8tCV99-8" value="&lt;font style=&quot;font-size: 12px;&quot;&gt;&amp;lt;&amp;lt;include&amp;gt;&amp;gt;&lt;/font&gt;">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="710" y="605" as="sourcePoint" />
+            <mxPoint x="870" y="605" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="jDbMZ6G-Yai7_L4I5p1U" name="订单管理">
+    <mxGraphModel dx="1193" dy="814" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="kgwQWMCmaZpNI1-BnsCm-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeWidth=3;movable=0;resizable=0;rotatable=0;deletable=0;editable=0;locked=1;connectable=0;" value="" vertex="1">
+          <mxGeometry height="600" width="720" x="240" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="kgwQWMCmaZpNI1-BnsCm-2" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=21;fontStyle=1;fillColor=none;strokeWidth=3;" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;订单管理模块&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="160" x="300" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="NU5z7LtwUf6owqRhFyx0-2" edge="1" parent="1" source="kgwQWMCmaZpNI1-BnsCm-3" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;strokeWidth=3;" target="NU5z7LtwUf6owqRhFyx0-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kgwQWMCmaZpNI1-BnsCm-3" parent="1" style="shape=umlActor;html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=16;fillColor=none;strokeWidth=3;" value="管理员" vertex="1">
+          <mxGeometry height="150" width="75" x="40" y="345" as="geometry" />
+        </mxCell>
+        <mxCell id="kgwQWMCmaZpNI1-BnsCm-5" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeWidth=3;fontSize=15;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;UC2.4.1 更新订单明细&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="200" x="680" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="kgwQWMCmaZpNI1-BnsCm-6" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeWidth=3;fontSize=15;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;UC3.1 保存订单信息&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="200" x="500" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="kgwQWMCmaZpNI1-BnsCm-7" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeWidth=3;fontSize=15;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;UC3.2 查询订单&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="200" x="500" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="kgwQWMCmaZpNI1-BnsCm-9" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeWidth=3;fontSize=15;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;UC1.4.1 创建订单&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="200" x="320" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="kgwQWMCmaZpNI1-BnsCm-11" edge="1" parent="1" source="kgwQWMCmaZpNI1-BnsCm-3" style="edgeStyle=none;rounded=0;html=1;endArrow=none;startArrow=none;strokeWidth=3;fillColor=none;" target="kgwQWMCmaZpNI1-BnsCm-7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="aQU9ybm5aSPrHAE0LZJ0-3" edge="1" parent="1" source="kgwQWMCmaZpNI1-BnsCm-9" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="kgwQWMCmaZpNI1-BnsCm-6" value="&lt;span style=&quot;font-size: 12px;&quot;&gt;&amp;lt;&amp;lt;include&amp;gt;&amp;gt;&lt;/span&gt;">
+          <mxGeometry relative="1" width="160" x="0.0016" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="290" y="350" as="sourcePoint" />
+            <mxPoint x="450" y="350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aQU9ybm5aSPrHAE0LZJ0-4" edge="1" parent="1" source="kgwQWMCmaZpNI1-BnsCm-5" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="kgwQWMCmaZpNI1-BnsCm-6" value="&lt;span style=&quot;font-size: 12px;&quot;&gt;&amp;lt;&amp;lt;include&amp;gt;&amp;gt;&lt;/span&gt;">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="660" y="350" as="sourcePoint" />
+            <mxPoint x="820" y="350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NU5z7LtwUf6owqRhFyx0-1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeWidth=3;fontSize=15;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;UC3.3 管理订单&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="200" x="500" y="570" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="F6y_7pubP948zcIqG6fq" name="评价与留言">
+    <mxGraphModel dx="1193" dy="814" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Ab02eSuqC3oRAgNCVw-M-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeWidth=3;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="" vertex="1">
+          <mxGeometry height="600" width="720" x="240" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="Ab02eSuqC3oRAgNCVw-M-2" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=21;fontStyle=1;fillColor=none;strokeWidth=3;" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;评价与留言模块&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="160" x="300" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="hN9TOcKhc4uUvR6jfrtX-1" edge="1" parent="1" source="Ab02eSuqC3oRAgNCVw-M-3" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;strokeWidth=3;" target="Ab02eSuqC3oRAgNCVw-M-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ab02eSuqC3oRAgNCVw-M-3" parent="1" style="shape=umlActor;html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=16;fillColor=none;strokeWidth=3;" value="管理员" vertex="1">
+          <mxGeometry height="150" width="75" x="40" y="345" as="geometry" />
+        </mxCell>
+        <mxCell id="Ab02eSuqC3oRAgNCVw-M-4" parent="1" style="shape=umlActor;html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=16;fillColor=none;strokeWidth=3;" value="顾客" vertex="1">
+          <mxGeometry height="150" width="75" x="1080" y="345" as="geometry" />
+        </mxCell>
+        <mxCell id="Ab02eSuqC3oRAgNCVw-M-5" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeWidth=3;fontSize=15;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;UC4.2 提交留言&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="200" x="507.5" y="283" as="geometry" />
+        </mxCell>
+        <mxCell id="Ab02eSuqC3oRAgNCVw-M-6" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeWidth=3;fontSize=15;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;UC4.3 查询评价与留言&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="200" x="507.5" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="Ab02eSuqC3oRAgNCVw-M-7" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeWidth=3;fontSize=15;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;UC4.4 删除评价&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="200" x="507.5" y="498" as="geometry" />
+        </mxCell>
+        <mxCell id="hN9TOcKhc4uUvR6jfrtX-2" edge="1" parent="1" source="Ab02eSuqC3oRAgNCVw-M-8" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;strokeWidth=3;" target="Ab02eSuqC3oRAgNCVw-M-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ab02eSuqC3oRAgNCVw-M-8" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeWidth=3;fontSize=15;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;UC4.5 删除留言&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="200" x="507.5" y="605" as="geometry" />
+        </mxCell>
+        <mxCell id="TBdYN3CsbvryVlmyEQQi-1" edge="1" parent="1" source="Ab02eSuqC3oRAgNCVw-M-9" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;strokeWidth=3;" target="Ab02eSuqC3oRAgNCVw-M-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ab02eSuqC3oRAgNCVw-M-9" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeWidth=3;fontSize=15;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;UC4.1 提交评价&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="200" x="507.5" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="Ab02eSuqC3oRAgNCVw-M-11" edge="1" parent="1" source="Ab02eSuqC3oRAgNCVw-M-3" style="edgeStyle=none;rounded=0;html=1;endArrow=none;startArrow=none;strokeWidth=3;fillColor=none;" target="Ab02eSuqC3oRAgNCVw-M-7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ab02eSuqC3oRAgNCVw-M-12" edge="1" parent="1" source="Ab02eSuqC3oRAgNCVw-M-3" style="edgeStyle=none;rounded=0;html=1;endArrow=none;startArrow=none;strokeWidth=3;fillColor=none;" target="Ab02eSuqC3oRAgNCVw-M-8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ab02eSuqC3oRAgNCVw-M-14" edge="1" parent="1" source="Ab02eSuqC3oRAgNCVw-M-4" style="edgeStyle=none;rounded=0;html=1;endArrow=none;startArrow=none;strokeWidth=3;fillColor=none;" target="Ab02eSuqC3oRAgNCVw-M-5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ab02eSuqC3oRAgNCVw-M-15" edge="1" parent="1" source="Ab02eSuqC3oRAgNCVw-M-4" style="edgeStyle=none;rounded=0;html=1;endArrow=none;startArrow=none;strokeWidth=3;fillColor=none;" target="Ab02eSuqC3oRAgNCVw-M-6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ab02eSuqC3oRAgNCVw-M-16" edge="1" parent="1" source="Ab02eSuqC3oRAgNCVw-M-4" style="edgeStyle=none;rounded=0;html=1;endArrow=none;startArrow=none;strokeWidth=3;fillColor=none;" target="Ab02eSuqC3oRAgNCVw-M-7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
