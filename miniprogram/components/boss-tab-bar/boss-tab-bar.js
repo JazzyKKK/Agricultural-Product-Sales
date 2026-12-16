@@ -5,10 +5,10 @@ Component({
   },
   data: {
     list: [
-      { pagePath: '/pages/index/index',       text: '工作台', icon: '📊' },
-      { pagePath: '/pages/customer/customer', text: '客户',   icon: '☺' },
-      { pagePath: '/pages/stats/stats',       text: '统计',   icon: '▣' },
-      { pagePath: '/pages/mine/mine',         text: '我的',   icon: '⚙' }
+      { pagePath: '/pages/index/index',       text: '工作台', icon: 'desk' },
+      { pagePath: '/pages/customer/customer', text: '客户',   icon: 'customers' },
+      { pagePath: '/pages/stats/stats',       text: '统计',   icon: 'stats' },
+      { pagePath: '/pages/mine/mine',         text: '我的',   icon: 'person' }
     ]
   },
   methods: {

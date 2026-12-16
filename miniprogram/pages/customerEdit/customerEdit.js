@@ -4,6 +4,7 @@ const app = getApp();
 
 Page({
   data: {
+    invalidField: '',
     id: '',
     isEdit: false,
     name: '',
@@ -48,7 +49,7 @@ Page({
   },
 
   onNameInput(e) {
-    this.setData({ name: e.detail.value });
+    this.setData({ invalidField: '', name: e.detail.value });
   },
 
   onPhoneInput(e) {
@@ -63,6 +64,7 @@ Page({
     if (this.data.submitting) return; // 防重复提交
     const name = (this.data.name || '').trim();
     if (!name) {
+      this.setData({ invalidField: 'name' });
       wx.showToast({ title: '请填写客户姓名', icon: 'none' });
       return;
     }

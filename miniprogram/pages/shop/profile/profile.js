@@ -9,6 +9,8 @@ Page({
   },
 
   onShow() {
+    const bar = this.getTabBar && this.getTabBar();
+    if (bar) bar.setData({ selected: 2 });
     this.refreshUser();
   },
 
@@ -72,16 +74,6 @@ Page({
       }
     }
     this.setData({ openidMasked: masked, isBoss: !!app.globalData.isBoss });
-  },
-
-  // 我的订单
-  goOrders() {
-    wx.switchTab({ url: '/pages/shop/orders/orders' });
-  },
-
-  // 购物车
-  goCart() {
-    wx.navigateTo({ url: '/pages/shop/cart/cart' });
   },
 
   // 联系商家

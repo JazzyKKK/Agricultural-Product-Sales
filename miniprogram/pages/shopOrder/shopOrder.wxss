@@ -4,38 +4,13 @@
   padding-bottom: 40rpx;
 }
 
-/* 顶部状态筛选 */
-.status-tabs {
-  display: flex;
-  background: #fff;
-  padding: 16rpx 24rpx;
-  gap: 16rpx;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  border-bottom: 2rpx solid var(--border);
-}
-
-.status-tab {
-  flex: 1;
-  text-align: center;
-  padding: 14rpx 0;
-  font-size: 26rpx;
-  color: var(--text-secondary);
-  border-radius: 24rpx;
-  background: var(--bg);
-}
-
-.status-tab.active {
-  background: var(--primary);
-  color: #fff;
-  font-weight: 600;
-}
+.channel-tabs { display: flex; background: white; padding: 16rpx 24rpx; gap: 16rpx; }
+.channel-tab { flex: 1; text-align: center; background: var(--bg); border-radius: 24rpx; padding: 14rpx 0; }
+.channel-tab.selected { background: var(--primary); color: white; font-weight: 600; }
+.source { display: inline-block; font-size: 24rpx; margin-right: 12rpx; border-radius: 10rpx; padding: 3rpx 10rpx; color: var(--primary-dark); background: var(--primary-light); }
+.source.offline { background: #fff2da; color: #925716; }
 
 /* 订单卡片 */
-.order-card {
-  display: block;
-}
 
 .order-head {
   display: flex;
@@ -59,12 +34,6 @@
   margin-left: 16rpx;
 }
 
-.st-pending { background: #FFF4E5; color: #F4A261; }
-.st-paid    { background: var(--primary-light); color: var(--primary-dark); }
-.st-shipped { background: #E5F0FF; color: #5B9BD5; }
-.st-done    { background: var(--border); color: var(--text-light); }
-.st-closed  { background: #FCEAEA; color: var(--danger); }
-
 .order-time {
   font-size: 22rpx;
   color: var(--text-light);
@@ -87,6 +56,8 @@
 }
 
 .row-value {
+  min-width: 0;
+  word-break: break-all;
   flex: 1;
   font-size: 28rpx;
   color: var(--text);
@@ -137,6 +108,7 @@
 }
 
 .item-qty {
+  flex-shrink: 0;
   margin-left: auto;
   color: var(--text-secondary);
 }
@@ -165,6 +137,8 @@
 }
 
 .op-btn {
+  width: auto;
+  margin: 0;
   height: 64rpx;
   line-height: 64rpx;
   font-size: 26rpx;
@@ -174,7 +148,7 @@
 }
 
 .btn-danger {
-  background: #E74C3C;
+  background: var(--danger);
   color: #fff;
   border: none;
 }
@@ -210,17 +184,19 @@
 }
 
 .ship-dialog {
-  width: 600rpx;
+  width: 620rpx;
+  max-height: 86vh;
+  overflow-y: auto;
   background: #fff;
   border-radius: 24rpx;
   padding: 40rpx 32rpx 32rpx;
 }
 
 .ship-title {
-  font-size: 32rpx;
-  font-weight: 600;
   text-align: center;
-  color: var(--text);
+  font: 700 36rpx/1.4 var(--title);
+  color: var(--heading);
+  padding: 10rpx 0;
 }
 
 .ship-tip {
@@ -249,17 +225,18 @@
   line-height: 80rpx;
   padding: 0 24rpx;
   background: var(--bg);
-  border-radius: 12rpx;
+  border-radius: 18rpx;
   font-size: 28rpx;
   color: var(--text);
 }
 
 .ship-input {
+  width: 100%;
   height: 80rpx;
   line-height: 80rpx;
   padding: 0 24rpx;
   background: var(--bg);
-  border-radius: 12rpx;
+  border-radius: 18rpx;
   font-size: 28rpx;
   color: var(--text);
 }

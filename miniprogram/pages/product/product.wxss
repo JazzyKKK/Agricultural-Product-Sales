@@ -6,21 +6,21 @@
 
 /* 分类 tab */
 .cat-tabs {
+  min-height: 96rpx;
   display: flex;
   align-items: center;
   padding: 0 24rpx;
   background: #fff;
-  border-bottom: 2rpx solid var(--border);
+  border-bottom: 1rpx solid var(--border);
   position: sticky;
   top: 0;
   z-index: 10;
 }
 
 .cat-title {
-  font-size: 32rpx;
-  font-weight: 600;
-  color: var(--text);
-  padding: 24rpx 0;
+  font: 700 36rpx/1.4 var(--title);
+  color: var(--heading);
+  padding: 10rpx 0;
 }
 
 .cat-add {
@@ -40,7 +40,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 24rpx 0;
-  border-bottom: 2rpx solid var(--border);
+  border-bottom: 1rpx solid var(--border);
 }
 
 .prod-row:last-child {
@@ -49,9 +49,9 @@
 
 /* 缩略图 */
 .prod-thumb {
-  width: 80rpx;
-  height: 80rpx;
-  border-radius: 12rpx;
+  width: 104rpx;
+  height: 104rpx;
+  border-radius: 18rpx;
   flex-shrink: 0;
   margin-right: 20rpx;
   background: var(--bg);
@@ -116,7 +116,7 @@
 
 .prod-price {
   font-size: 28rpx;
-  color: var(--danger);
+  color: var(--heading);
   font-weight: 600;
 }
 
@@ -136,7 +136,7 @@
 .prod-toggle {
   font-size: 24rpx;
   color: var(--primary);
-  padding: 4rpx 0;
+  padding: 8rpx 0;
 }
 
 .prod-del {
@@ -159,6 +159,7 @@
   background: #fff;
   border-radius: 32rpx 32rpx 0 0;
   max-height: 86vh;
+  padding-bottom: env(safe-area-inset-bottom);
   display: flex;
   flex-direction: column;
   transform: translateY(100%);
@@ -175,12 +176,13 @@
   align-items: center;
   justify-content: space-between;
   padding: 24rpx 28rpx;
-  border-bottom: 2rpx solid var(--border);
+  border-bottom: 1rpx solid var(--border);
 }
 
 .sheet-title {
-  font-size: 32rpx;
-  font-weight: 600;
+  font: 700 36rpx/1.4 var(--title);
+  color: var(--heading);
+  padding: 10rpx 0;
 }
 
 .sheet-close {
@@ -217,7 +219,7 @@
 .cat-opt {
   padding: 12rpx 32rpx;
   border: 2rpx solid var(--border);
-  border-radius: 12rpx;
+  border-radius: 18rpx;
   font-size: 26rpx;
   color: var(--text-secondary);
 }
@@ -246,7 +248,7 @@
   position: relative;
   width: 160rpx;
   height: 160rpx;
-  border-radius: 12rpx;
+  border-radius: 18rpx;
   overflow: hidden;
   background: var(--bg);
 }
@@ -272,7 +274,7 @@
   width: 160rpx;
   height: 160rpx;
   border: 2rpx dashed var(--border);
-  border-radius: 12rpx;
+  border-radius: 18rpx;
   display: flex;
   flex-direction: column;
   align-items: center;

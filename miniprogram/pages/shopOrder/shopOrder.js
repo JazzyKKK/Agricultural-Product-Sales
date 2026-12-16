@@ -32,6 +32,9 @@ const PAGE_SIZE = 20;
 
 Page({
   data: {
+    invalidField: '',
+    channel: 'all',
+    channels: [{ key: 'all', label: '全部' }, { key: 'online', label: '线上' }, { key: 'offline', label: '线下' }],
     // 顶部状态筛选 tab：all=全部
     tabs: [
       { key: 'all',     label: '全部' },
@@ -42,7 +45,6 @@ Page({
     ],
     status: 'all',
     list: [],
-    page: 1,
     hasMore: true,
     loading: false,
     loadingMore: false,
@@ -62,6 +64,17 @@ Page({
     this.refresh().finally(() => wx.stopPullDownRefresh());
   },
 
+  switchChannel(e) {
+    const channel = e.currentTarget.dataset.key;
+    if (channel === this.data.channel) return;
+    this.setData({ channel, status: 'all' });
+    this.refresh();
+  },
+
+  goSaleDetail(e) {
+    wx.navigateTo({ url: '/pages/saleDetail/saleDetail?id=' + e.currentTarget.dataset.id });
+  },
+
   // 切换状态 tab
   switchStatus(e) {
     const key = e.currentTarget.dataset.key;
@@ -70,46 +83,55 @@ Page({
     this.refresh();
   },
 
-  // 重置并加载第一页
   refresh() {
-    this.setData({ page: 1, hasMore: true, list: [] });
+    this.offsets = { online: 0, offline: 0 };
+    this.setData({ hasMore: true, list: [], loadingMore: false });
     return this.loadPage(true);
   },
 
-  // 加载一页（first=true 表示第一页，会切换 loading 态）
+  // 两个集合各取一页，只推进已经展示的记录数，避免跨页遗漏。
   async loadPage(first) {
-    if (this.data.loading || this.data.loadingMore) return;
-    const setLoading = first ? { loading: true } : { loadingMore: true };
-    this.setData(setLoading);
+    const offsets = this.offsets;
+    const { channel, status } = this.data;
+    this.setData({ loading: first, loadingMore: !first, loadFailed: false });
     try {
-      const res = await dbApi.listAllOrders({
-        status: this.data.status,
-        page: this.data.page,
-        pageSize: PAGE_SIZE
-      });
-      const rows = (res || []).map(o => this.formatOrder(o));
-      const list = first ? rows : this.data.list.concat(rows);
-      // 返回不足一页认为没有更多
-      const hasMore = rows.length >= PAGE_SIZE;
-      this.setData({ list, hasMore, loading: false, loadingMore: false });
+      const [orders, sales] = await Promise.all([
+        channel === 'offline' ? [] : dbApi.listAllOrders({ status, offset: offsets.online, pageSize: PAGE_SIZE }),
+        channel === 'online' ? [] : dbApi.listSales({ offset: offsets.offline, pageSize: PAGE_SIZE })
+      ]);
+      if (offsets !== this.offsets) return;
+      const merged = orders.map(o => this.formatOrder(o)).concat(sales.map(s => this.formatOrder(s, true)));
+      merged.sort((a, b) => b.timestamp - a.timestamp);
+      const rows = merged.slice(0, PAGE_SIZE);
+      rows.forEach(row => offsets[row.channel]++);
+      this.setData({ list: this.data.list.concat(rows), hasMore: rows.length === PAGE_SIZE });
     } catch (e) {
+      if (offsets !== this.offsets) return;
       console.error('加载订单失败', e);
-      wx.showToast({ title: '加载失败', icon: 'none' });
-      this.setData({ loading: false, loadingMore: false });
+      this.setData({ loadFailed: true });
+    } finally {
+      if (offsets === this.offsets) this.setData({ loading: false, loadingMore: false });
     }
   },
 
   // 格式化订单数据用于展示
-  formatOrder(o) {
+  formatOrder(o, offline = false) {
+    const channel = offline ? 'offline' : 'online';
+    const date = offline ? o.saleDate : o.createTime;
+    const methods = { cash: '现金', wechat: '微信', alipay: '支付宝', card: '银行卡' };
+    if (offline) o = { ...o, status: 'offline', phone: o.customerPhone, customerName: o.customerName || '散客' };
     const st = STATUS_MAP[o.status] || { label: o.status || '未知', cls: 'st-pending' };
     // 快递公司编码 → 中文名
     const courier = COURIER_LIST.find(c => c.code === o.shippingCompany);
     return {
       ...o,
-      timeText: util.formatTime(o.createTime, 'YYYY-MM-DD HH:mm'),
+      channel,
+      rowKey: channel + ':' + o._id,
+      timestamp: new Date(date).getTime(),
+      timeText: util.formatTime(date, 'YYYY-MM-DD HH:mm'),
       amountText: util.formatMoney(o.totalAmount),
-      statusLabel: st.label,
-      statusCls: st.cls,
+      statusLabel: offline ? (methods[o.payMethod] || o.payMethod || "现金") : st.label,
+      statusCls: offline ? 'st-done' : st.cls,
       shippingCompanyName: courier ? courier.name : (o.shippingCompany || ''),
       // 商品明细展示行
       itemRows: (o.items || []).map(it => ({
@@ -123,7 +145,6 @@ Page({
 
   onReachBottom() {
     if (!this.data.hasMore || this.data.loading || this.data.loadingMore) return;
-    this.setData({ page: this.data.page + 1 });
     this.loadPage(false);
   },
 
@@ -141,6 +162,7 @@ Page({
   onShip(e) {
     const id = e.currentTarget.dataset.id;
     this.setData({
+      invalidField: '',
       shipDialogVisible: true,
       shipOrderId: id,
       courierIndex: 0,
@@ -155,7 +177,7 @@ Page({
 
   // 输入快递单号
   onTrackingInput(e) {
-    this.setData({ trackingNumber: e.detail.value.trim() });
+    this.setData({ invalidField: '', trackingNumber: e.detail.value.trim() });
   },
 
   // 空函数：用于拦截弹窗内部的事件冒泡，防止点击弹窗内容时关闭弹窗
@@ -172,6 +194,7 @@ Page({
     const courier = courierList[courierIndex];
 
     if (!trackingNumber) {
+      this.setData({ invalidField: 'trackingNumber' });
       wx.showToast({ title: '请填写快递单号', icon: 'none' });
       return;
     }
@@ -203,19 +226,7 @@ Page({
         wx.showToast({ title: '已发货', icon: 'success' });
       }
 
-      // 直接更新本地列表中的该订单，立刻显示快递信息，无需刷新
-      const idx = this.data.list.findIndex(o => o._id === shipOrderId);
-      if (idx >= 0) {
-        const list = this.data.list.slice();
-        const o = list[idx];
-        list[idx] = this.formatOrder(Object.assign({}, o, {
-          status: 'shipped',
-          shippingCompany: courier.code,
-          trackingNumber,
-          shipTime: new Date()
-        }));
-        this.setData({ list });
-      }
+      this.refresh();
     } catch (err) {
       console.error('发货失败', err);
       wx.hideLoading();
@@ -230,7 +241,7 @@ Page({
       title: '确认完成',
       content: '确认该订单已完成？',
       confirmText: '确认完成',
-      confirmColor: '#7BC47F'
+      confirmColor: '#4C9A00'
     });
     if (!res.confirm) return;
     wx.showLoading({ title: '处理中...', mask: true });
@@ -261,7 +272,7 @@ Page({
     if (!id) return;
     const res = await wx.showModal({
       title: '确认删除',
-      content: '此订单未付款，删除后无法恢复。确认删除该订单吗？',
+      content: '删除前会先核实微信支付状态，未付款才会删除；删除后库存自动回补且无法恢复。确认删除该订单吗？',
       confirmText: '确认删除',
       confirmColor: '#E74C3C'
     });
@@ -276,9 +287,7 @@ Page({
       if (r.result && r.result.code !== 'OK') throw new Error(r.result.msg);
       wx.hideLoading();
       wx.showToast({ title: '已删除', icon: 'success' });
-      // 从本地列表移除该订单
-      const list = this.data.list.filter(o => o._id !== id);
-      this.setData({ list });
+      this.refresh();
     } catch (err) {
       console.error('删除订单失败', err);
       wx.hideLoading();

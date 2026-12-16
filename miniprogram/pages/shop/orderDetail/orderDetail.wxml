@@ -5,6 +5,10 @@
     <view class="status-big">{{statusLabel}}</view>
     <view class="status-meta">订单号 {{order.orderNo}}</view>
     <view class="status-meta">下单时间 {{order.timeText}}</view>
+    <view class="status-meta" wx:if="{{order.expired}}">{{order.pendingHint}}</view>
+    <view class="status-meta" wx:elif="{{order.status === 'pending'}}">请于 {{order.deadlineText}} 前付款，超时自动取消</view>
+    <view class="status-meta" wx:if="{{order.closeReason === 'timeout'}}">超时未支付，订单已自动取消</view>
+    <view class="status-meta" wx:elif="{{order.closeReason === 'cancel'}}">订单已取消</view>
   </view>
 
   <view class="container">
@@ -32,7 +36,7 @@
       <view class="card-title">商品明细</view>
       <view class="od-item" wx:for="{{items}}" wx:key="productId">
         <image wx:if="{{item.image}}" class="od-img" src="{{item.image}}" mode="aspectFill" />
-        <view wx:else class="od-img placeholder">🍇</view>
+        <view wx:else class="od-img placeholder"><image class="placeholder-icon" src="/images/ui/grape.png" mode="aspectFit" /></view>
         <view class="od-info">
           <view class="od-name">{{item.name}}</view>
           <view wx:if="{{item.spec}}" class="od-spec">{{item.spec}}</view>
@@ -52,23 +56,25 @@
         <text class="price">￥{{totalText}}</text>
       </view>
       <view class="amount-row amount-total">
-        <text>实付</text>
+        <text>{{order.status === 'pending' ? '待付' : order.status === 'closed' ? '订单金额' : '实付'}}</text>
         <text class="price">￥{{totalText}}</text>
       </view>
     </view>
   </view>
 
   <!-- 底部操作栏（按状态） -->
-  <view class="od-bottom" wx:if="{{order.status === 'pending' || order.status === 'shipped'}}">
+  <view class="od-bottom" wx:if="{{!order.expired && (order.status === 'pending' || order.status === 'shipped')}}">
     <view wx:if="{{order.status === 'pending'}}" class="btn btn-outline od-btn" bindtap="onCancel">取消订单</view>
-    <view wx:if="{{order.status === 'pending'}}" class="btn btn-primary od-btn" bindtap="onContactSeller">联系商家付款</view>
+    <view wx:if="{{order.status === 'pending'}}" class="btn btn-primary od-btn" bindtap="onPay">{{busy === id ? '支付中…' : '继续支付'}}</view>
     <view wx:if="{{order.status === 'shipped'}}" class="btn btn-primary od-btn" bindtap="onConfirm">确认收货</view>
   </view>
 
   <view wx:if="{{order.status === 'paid'}}" class="od-tip">等待商家发货</view>
 </view>
 
+<view wx:elif="{{loading}}" class="loading-tip">加载中…</view>
+<view wx:elif="{{loadFailed}}" class="empty">加载失败<text class="retry" bindtap="retryLoad">重新加载</text></view>
 <view wx:elif="{{!loading}}" class="empty">
-  <text class="empty-icon">📜</text>
+  <image class="empty-icon" src="/images/ui/orders.png" mode="aspectFit" />
   订单不存在
 </view>

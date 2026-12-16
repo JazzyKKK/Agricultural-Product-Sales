@@ -1,5 +1,5 @@
 // pages/shop/detail/detail.js 商品详情
-const app = getApp();
+const { addProduct } = require('../../../utils/cart');
 const util = require('../../../utils/util.js');
 
 Page({
@@ -10,6 +10,10 @@ Page({
     loading: true
   },
 
+  retryLoad() {
+    this.loadProduct(this.data.id);
+  },
+
   onLoad(query) {
     const id = query.id;
     this.setData({ id });
@@ -18,7 +22,7 @@ Page({
 
   // 查询单个商品（直接用云数据库基础 API）
   loadProduct(id) {
-    this.setData({ loading: true });
+    this.setData({ loading: true, loadFailed: false });
     const db = wx.cloud.database();
     db.collection('products').doc(id).get().then(res => {
       const p = res.data;
@@ -31,7 +35,7 @@ Page({
       this.setData({ product: Object.assign({}, p, { priceText }), loading: false });
     }).catch(err => {
       console.error('加载商品失败', err);
-      this.setData({ loading: false });
+      this.setData({ loading: false, loadFailed: true });
       wx.showToast({ title: '加载失败', icon: 'none' });
     });
   },
@@ -69,23 +73,7 @@ Page({
       wx.showToast({ title: '已售罄', icon: 'none' });
       return;
     }
-    const cart = app.globalData.cart;
-    const exist = cart.find(c => c.productId === p._id);
-    if (exist) {
-      exist.qty = Math.min(exist.qty + this.data.qty, p.stock);
-    } else {
-      cart.push({
-        productId: p._id,
-        name: p.name,
-        category: p.category,
-        image: p.image || '',
-        spec: p.spec || '',
-        price: p.price,
-        unit: p.unit,
-        qty: this.data.qty
-      });
-    }
-    app.saveCart();
+    if (!addProduct(p, this.data.qty)) return;
     wx.showToast({ title: '已加入购物车', icon: 'success' });
   },
 

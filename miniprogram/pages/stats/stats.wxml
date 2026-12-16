@@ -1,3 +1,4 @@
+<import src="../../styles/sales-chart.wxml" />
 <!-- pages/stats/stats.wxml -->
 <view class="page-stats">
   <!-- 时间筛选 -->
@@ -5,7 +6,9 @@
     <view class="range-tab {{rangeKey === item.key ? 'active' : ''}}" wx:for="{{rangeTabs}}" wx:key="key" data-key="{{item.key}}" bindtap="switchRange">{{item.label}}</view>
   </view>
 
-  <view class="container">
+  <view class="loading-tip" wx:if="{{loading}}">统计加载中…</view>
+  <view class="empty" wx:elif="{{loadFailed}}" bindtap="loadStats">加载失败，点击重试</view>
+  <view class="container" wx:else>
     <!-- 概览卡 -->
     <view class="card overview-card">
       <view class="overview-row">
@@ -24,37 +27,10 @@
       </view>
     </view>
 
-    <!-- 渠道分布：线上 vs 线下 -->
-    <view class="card channel-card">
-      <view class="card-title">销售渠道分布</view>
-      <view class="channel-row">
-        <view class="channel-item online">
-          <view class="channel-label">线上订单</view>
-          <view class="channel-amount">￥{{onlineAmountText}}</view>
-          <view class="channel-count">{{onlineCount}} 单</view>
-        </view>
-        <view class="channel-divider"></view>
-        <view class="channel-item offline">
-          <view class="channel-label">线下记账</view>
-          <view class="channel-amount">￥{{offlineAmountText}}</view>
-          <view class="channel-count">{{offlineCount}} 单</view>
-        </view>
-      </view>
+    <view wx:if="{{chart}}" class="{{rangeKey === '30d' ? 'five-day-chart' : ''}}">
+      <template is="salesChart" data="{{chart: chart}}" />
     </view>
-
     <block wx:if="{{totalOrders > 0}}">
-      <!-- 近7天柱状图 -->
-      <view class="card">
-        <view class="card-title">近7天销售额</view>
-        <view class="chart">
-          <view class="chart-bar-col" wx:for="{{chart}}" wx:key="label">
-            <view class="chart-amt">￥{{item.yuan}}</view>
-            <view class="chart-bar" style="height: {{item.height}}rpx;"></view>
-            <view class="chart-label">{{item.label}}</view>
-          </view>
-        </view>
-      </view>
-
       <!-- 商品销量排行 -->
       <view class="card">
         <view class="card-title">商品销量排行 TOP10</view>
@@ -80,7 +56,7 @@
     </block>
 
     <view wx:else class="empty">
-      <text class="empty-icon">📊</text>
+      <image class="empty-icon" src="/images/ui/stats.png" mode="aspectFit" />
       该区间暂无销售数据
     </view>
   </view>

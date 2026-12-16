@@ -1,7 +1,8 @@
+@import "../../styles/sales-chart.wxss";
 /* pages/stats/stats.wxss */
 .page-stats {
   min-height: 100vh;
-  padding-bottom: 140rpx; /* 容纳 boss-tab-bar */
+  padding-bottom: var(--tabs-space); /* 容纳 boss-tab-bar */
 }
 
 /* 时间筛选 */
@@ -13,7 +14,7 @@
   position: sticky;
   top: 0;
   z-index: 10;
-  border-bottom: 2rpx solid var(--border);
+  border-bottom: 1rpx solid var(--border);
 }
 
 .range-tab {
@@ -34,51 +35,8 @@
 
 /* 概览卡 */
 .overview-card {
-  background: linear-gradient(135deg, #7BC47F 0%, #5BA85F 100%);
-  color: #fff;
-}
-
-/* 渠道分布卡 */
-.channel-row {
-  display: flex;
-  align-items: center;
-}
-
-.channel-item {
-  flex: 1;
-  text-align: center;
-}
-
-.channel-label {
-  font-size: 26rpx;
-  color: var(--text-secondary);
-  margin-bottom: 12rpx;
-}
-
-.channel-amount {
-  font-size: 36rpx;
-  font-weight: 700;
-  color: var(--text);
-}
-
-.channel-item.online .channel-amount {
-  color: var(--primary-dark);
-}
-
-.channel-item.offline .channel-amount {
-  color: #F4A261;
-}
-
-.channel-count {
-  font-size: 22rpx;
-  color: var(--text-light);
-  margin-top: 8rpx;
-}
-
-.channel-divider {
-  width: 2rpx;
-  height: 80rpx;
-  background: var(--border);
+  background: var(--primary-light);
+  color: var(--heading);
 }
 
 .overview-row {
@@ -86,11 +44,14 @@
 }
 
 .overview-cell {
+  min-width: 0;
   flex: 1;
   text-align: center;
 }
 
 .overview-num {
+  font-family: var(--number);
+  overflow-wrap: anywhere;
   font-size: 36rpx;
   font-weight: 700;
 }
@@ -101,82 +62,10 @@
   margin-top: 8rpx;
 }
 
-/* 柱状图 */
-.chart {
-  display: flex;
-  align-items: flex-end;
-  height: 320rpx;
-  padding: 20rpx 0 0;
-}
-
-.chart-bar-col {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  height: 100%;
-}
-
-.chart-amt {
-  font-size: 20rpx;
-  color: var(--text-secondary);
-  margin-bottom: 8rpx;
-  white-space: nowrap;
-}
-
-.chart-bar {
-  width: 48rpx;
-  background: linear-gradient(180deg, #7BC47F 0%, #5BA85F 100%);
-  border-radius: 8rpx 8rpx 0 0;
-  min-height: 8rpx;
-}
-
-.chart-label {
-  font-size: 22rpx;
-  color: var(--text-light);
-  margin-top: 8rpx;
-}
-
-/* 分类占比 */
-.ratio-row {
-  padding: 16rpx 0;
-}
-
-.ratio-label {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12rpx;
-}
-
-.ratio-amt {
-  font-size: 26rpx;
-  font-weight: 600;
-  color: var(--text-secondary);
-}
-
-.ratio-bar {
-  height: 16rpx;
-  background: var(--bg);
-  border-radius: 8rpx;
-  overflow: hidden;
-}
-
-.ratio-fill {
-  height: 100%;
-  border-radius: 8rpx;
-  transition: width 0.3s;
-}
-
-.ratio-fill.grape {
-  background: var(--primary);
-}
-
 /* 商品排行 */
 .rank-item {
   padding: 20rpx 0;
-  border-bottom: 2rpx solid var(--border);
+  border-bottom: 1rpx solid var(--border);
 }
 
 .rank-item:last-child {
@@ -221,7 +110,7 @@
 .rank-amt {
   font-size: 28rpx;
   font-weight: 600;
-  color: var(--danger);
+  color: var(--heading);
   flex-shrink: 0;
 }
 
@@ -244,4 +133,16 @@
   height: 100%;
   background: var(--primary);
   border-radius: 6rpx;
+}
+
+.sales-chart { margin-bottom: 24rpx; }
+
+/* 每组的起止日期分两行显示，给跨月区间留足空间。 */
+.five-day-chart .sales-chart { padding-bottom: 96rpx; }
+.five-day-chart .plot-scroll { height: 626rpx; }
+.five-day-chart .bar-day {
+  white-space: pre;
+  text-align: center;
+  font-size: 22rpx;
+  line-height: 1.35;
 }

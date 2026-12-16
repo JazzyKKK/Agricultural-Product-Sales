@@ -3,8 +3,12 @@ const app = getApp();
 const dbApi = require('../../../utils/db.js');
 const util = require('../../../utils/util.js');
 
+const { cartMethods } = require('../../../utils/cart');
+
 Page({
+  ...cartMethods,
   data: {
+    loadFailed: false,
     keyword: '',
     products: [],      // 全部上架商品（含 priceText）
     filtered: [],      // 搜索过滤后
@@ -32,13 +36,18 @@ Page({
   },
 
   onShow() {
+    this.refreshCart();
+    const bar = this.getTabBar && this.getTabBar();
+    if (bar) bar.setData({ selected: 0 });
     // 老板已在 onLoad 处理跳转逻辑，onShow 仅刷新商品
     this.loadProducts();
   },
 
+  onHide() { this.setData({ cartOpen: false }); },
+
   // 加载全部上架商品
   loadProducts() {
-    this.setData({ loading: true });
+    this.setData({ loading: true, loadFailed: false });
     dbApi.listProducts(null, { onSaleOnly: true }).then(list => {
       const products = (list || []).map(p => Object.assign({}, p, {
         priceText: util.formatMoney(p.price)
@@ -46,7 +55,7 @@ Page({
       this.setData({ products, loading: false });
       this.applyFilter();
     }).catch(() => {
-      this.setData({ loading: false });
+      this.setData({ loadFailed: true, loading: false });
       wx.showToast({ title: '加载失败', icon: 'none' });
     });
   },
@@ -72,7 +81,7 @@ Page({
   goCategory(e) {
     const cat = e.currentTarget.dataset.cat;
     if (cat) app.globalData.pendingCategory = cat;
-    wx.switchTab({ url: '/pages/shop/category/category' });
+    wx.navigateTo({ url: '/pages/shop/category/category' });
   },
 
   // 跳转商品详情
@@ -84,11 +93,6 @@ Page({
       return;
     }
     wx.navigateTo({ url: '/pages/shop/detail/detail?id=' + id });
-  },
-
-  // 跳转购物车
-  goCart() {
-    wx.navigateTo({ url: '/pages/shop/cart/cart' });
   },
 
   // 联系商家

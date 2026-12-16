@@ -18,11 +18,11 @@
   width: 140rpx;
   height: 140rpx;
   border-radius: 50%;
-  background: #7BC47F;
+  background: var(--primary);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8rpx 24rpx rgba(123, 196, 127, 0.35);
+  box-shadow: 0 0 0 18rpx var(--primary-light);
 }
 
 .icon-check {
@@ -36,8 +36,9 @@
 /* 文案 */
 .success-title {
   font-size: 44rpx;
-  font-weight: 600;
-  color: #1f2329;
+  font-weight: 700;
+  font-family: var(--title);
+  color: var(--heading);
   margin-bottom: 20rpx;
 }
 
@@ -79,13 +80,14 @@
 }
 
 .btn-primary {
-  background: #7BC47F;
+  background: var(--primary);
   color: #fff;
 }
 
 .btn-secondary {
-  background: #f2f3f5;
-  color: #4e5969;
+  background: white;
+  border: 2rpx solid var(--primary);
+  color: var(--primary-dark);
 }
 
 /* 联系 */
@@ -103,7 +105,9 @@
 }
 
 .contact-phone {
+  display: flex;
+  align-items: center;
   font-size: 30rpx;
-  color: #7BC47F;
+  color: var(--primary);
   font-weight: 500;
 }

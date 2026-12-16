@@ -2,7 +2,7 @@
 const dbApi = require('../../utils/db.js');
 const util = require('../../utils/util.js');
 
-const MAX_BAR_HEIGHT = 240; // 柱子最大高度 rpx
+const { rangeChart } = require('../../utils/salesChart');
 
 Page({
   data: {
@@ -16,13 +16,8 @@ Page({
     totalAmountText: '0.00',
     totalOrders: 0,
     avgAmountText: '0.00',
-    chart: [],
-    rankList: [],
-    // 分渠道统计
-    onlineAmountText: '0.00',
-    offlineAmountText: '0.00',
-    onlineCount: 0,
-    offlineCount: 0
+    chart: null,
+    rankList: []
   },
 
   onShow() {
@@ -60,32 +55,21 @@ Page({
   },
 
   async loadStats() {
-    wx.showLoading({ title: '加载中', mask: true });
+    const key = this.data.rangeKey;
+    const request = this.request = {};
+    this.setData({ loading: true, loadFailed: false });
     try {
-      const { startTs, endTs } = this.getRange(this.data.rangeKey);
+      const { startTs, endTs } = this.getRange(key);
       const stat = await dbApi.statByRange(startTs, endTs);
 
+      if (request !== this.request) return;
       // 概览
       const totalAmount = stat.totalAmount || 0;
       const totalOrders = stat.totalOrders || 0;
       const avg = totalOrders ? Math.round(totalAmount / totalOrders) : 0;
 
-      // 近7天柱状图：单独查询最近7天，再按天聚合
-      const days = util.recentDays(7);
-      const sevenStart = days[0].ts;
-      const sevenStat = await dbApi.statByRange(sevenStart, Date.now());
-      const byDay = sevenStat.byDay || {};
-      const maxAmt = Math.max(0, ...days.map(d => byDay[d.label] || 0));
-      const chart = days.map(d => {
-        const amt = byDay[d.label] || 0;
-        // 高度按最大值比例，最小 8rpx 保证可见；全为0时也保持最小高度并显示0
-        const height = maxAmt > 0 ? Math.max(8, Math.round(amt / maxAmt * MAX_BAR_HEIGHT)) : 8;
-        return {
-          label: d.label,
-          yuan: util.formatMoney(amt),
-          height
-        };
-      });
+      const title = this.data.rangeTabs.find(tab => tab.key === key).label + '销售额';
+      const chart = rangeChart(startTs, endTs, stat.byDay, title, key);
 
       // 商品销量排行
       const byProduct = stat.byProduct || {};
@@ -114,17 +98,15 @@ Page({
         totalOrders,
         avgAmountText: util.formatMoney(avg),
         chart,
-        rankList: topRank,
-        onlineAmountText: util.formatMoney(stat.byChannel ? stat.byChannel.online : 0),
-        offlineAmountText: util.formatMoney(stat.byChannel ? stat.byChannel.offline : 0),
-        onlineCount: stat.onlineCount || 0,
-        offlineCount: stat.offlineCount || 0
+        rankList: topRank
       });
     } catch (e) {
+      if (request !== this.request) return;
+      this.setData({ loadFailed: true });
       console.error('加载统计失败', e);
       wx.showToast({ title: '加载失败', icon: 'none' });
     } finally {
-      wx.hideLoading();
+      if (request === this.request) this.setData({ loading: false });
     }
   }
 });

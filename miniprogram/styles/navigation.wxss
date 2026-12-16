@@ -1,0 +1,24 @@
+.nav-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999;
+  display: flex;
+  background: #fff;
+  border-top: 1rpx solid #e7eae4;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.nav-item {
+  flex: 1;
+  height: 104rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #888;
+  font-size: 23rpx;
+  line-height: 1.3;
+}
+.nav-icon { width: 46rpx; height: 46rpx; margin-bottom: 5rpx; }
+.nav-item.active { color: #4C9A00; }

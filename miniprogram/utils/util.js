@@ -75,7 +75,7 @@ const recentDays = (n) => {
     d.setHours(0, 0, 0, 0);
     arr.push({
       ts: d.getTime(),
-      label: `${d.getMonth() + 1}/${d.getDate()}`
+      label: formatTime(d, 'YYYY-MM-DD')
     });
   }
   return arr;

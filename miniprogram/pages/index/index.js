@@ -2,8 +2,15 @@
 const dbApi = require('../../utils/db.js');
 const util = require('../../utils/util.js');
 
+const { salesChart, group } = require('../../utils/salesChart');
+
 Page({
   data: {
+    titleTop: 40,
+    titleHeight: 32,
+    titleSize: 21,
+    chart: null,
+    loadFailed: false,
     todayAmount: '0.00',
     todayOrders: 0,
     monthAmount: '0.00',
@@ -11,6 +18,17 @@ Page({
     recentSales: [],
     pendingOrders: 0,   // 顾客线上待发货订单数
     loading: true
+  },
+
+  onLoad() {
+    const menu = wx.getMenuButtonBoundingClientRect() || {};
+    const { windowWidth, statusBarHeight } = wx.getWindowInfo ? wx.getWindowInfo() : wx.getSystemInfoSync();
+    const space = menu.left > windowWidth / 2 + 40 ? (menu.left - windowWidth / 2 - 6) * 2 : windowWidth / 2;
+    this.setData({
+      titleTop: menu.top || (statusBarHeight || 20) + 6,
+      titleHeight: menu.height || 32,
+      titleSize: Math.min(26, windowWidth * 42 / 750, space / 5)
+    });
   },
 
   onShow() {
@@ -22,17 +40,19 @@ Page({
   },
 
   async loadDashboard() {
-    this.setData({ loading: true });
+    this.setData({ loading: true, loadFailed: false });
     try {
       const tStart = util.todayStart();
       const mStart = util.monthStart();
       const now = Date.now();
 
-      const [todayStat, monthStat, recent, pending] = await Promise.all([
+      const days = util.recentDays(7);
+      const [todayStat, monthStat, recent, pending, week] = await Promise.all([
         dbApi.statByRange(tStart, now),
         dbApi.statByRange(mStart, now),
         dbApi.listSales({ page: 1, pageSize: 5 }),
-        dbApi.listAllOrders({ status: 'paid', page: 1, pageSize: 100 }).catch(() => [])
+        dbApi.listAllOrders({ status: 'paid', page: 1, pageSize: 100 }).catch(() => []),
+        dbApi.statByRange(days[0].ts, now).catch(() => null)
       ]);
 
       const recentSales = recent.map(s => ({
@@ -42,9 +62,11 @@ Page({
       }));
 
       this.setData({
-        todayAmount: util.formatMoney(todayStat.totalAmount),
+        chart: week ? salesChart(days, week.byDay) : null,
+        loadFailed: !week,
+        todayAmount: group(util.formatMoney(todayStat.totalAmount)),
         todayOrders: todayStat.totalOrders,
-        monthAmount: util.formatMoney(monthStat.totalAmount),
+        monthAmount: group(util.formatMoney(monthStat.totalAmount)),
         monthOrders: monthStat.totalOrders,
         recentSales,
         pendingOrders: pending.length,
@@ -52,17 +74,13 @@ Page({
       });
     } catch (e) {
       console.error('加载工作台失败', e);
-      this.setData({ loading: false });
+      this.setData({ loading: false, loadFailed: true });
       wx.showToast({ title: '加载失败，请检查云环境', icon: 'none' });
     }
   },
 
   goNewSale() {
     wx.navigateTo({ url: '/pages/sale/sale' });
-  },
-
-  goSaleList() {
-    wx.navigateTo({ url: '/pages/saleList/saleList' });
   },
 
   goCustomer() {

@@ -11,7 +11,7 @@
       <view class="prod-row" wx:for="{{filteredList}}" wx:key="_id" data-id="{{item._id}}" bindtap="openEdit">
         <!-- 缩略图 -->
         <image class="prod-thumb" src="{{item.image}}" mode="aspectFill" wx:if="{{item.image}}"></image>
-        <view class="prod-thumb placeholder" wx:else>🍇</view>
+        <view class="prod-thumb placeholder" wx:else><image class="placeholder-icon" src="/images/ui/grape.png" mode="aspectFit" /></view>
         <view class="prod-left">
           <view class="prod-name">
             {{item.name}}
@@ -34,7 +34,7 @@
     </view>
 
     <view class="empty" wx:if="{{!loading && !filteredList.length}}">
-      <text class="empty-icon">🍇</text>
+      <image class="empty-icon" src="/images/ui/grape.png" mode="aspectFit" />
       暂无商品，点击右上角新增
     </view>
   </view>
@@ -52,6 +52,7 @@
         <text class="form-label">名称</text>
         <input class="form-input" placeholder="必填" value="{{form.name}}" bindinput="onNameInput" />
       </view>
+        <view class="field-error" wx:if="{{invalidField === 'name'}}">请填写商品名称</view>
       <view class="form-group">
         <text class="form-label">规格</text>
         <input class="form-input" placeholder="如 500g/串、750ml" value="{{form.spec}}" bindinput="onSpecInput" />
@@ -60,6 +61,7 @@
         <text class="form-label">单价</text>
         <input class="form-input" type="digit" placeholder="元" value="{{form.price}}" bindinput="onPriceInput" />
       </view>
+        <view class="field-error" wx:if="{{invalidField === 'price'}}">请填写正确的单价</view>
       <view class="form-group">
         <text class="form-label">单位</text>
         <input class="form-input" placeholder="如 斤、瓶" value="{{form.unit}}" bindinput="onUnitInput" />
@@ -88,7 +90,7 @@
       <view class="form-group">
         <text class="form-label">上架销售</text>
         <view class="switch-area">
-          <switch checked="{{form.onSale}}" bindchange="onSaleChange" color="#7BC47F" />
+          <switch checked="{{form.onSale}}" bindchange="onSaleChange" color="#4C9A00" />
           <text class="switch-hint">{{form.onSale ? '已上架（顾客可见）' : '已下架（顾客不可见）'}}</text>
         </view>
       </view>

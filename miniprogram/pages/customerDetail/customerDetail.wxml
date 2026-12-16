@@ -4,7 +4,7 @@
   <view class="info-hero" wx:if="{{customer}}">
     <view class="info-name">{{customer.name}}</view>
     <view class="info-phone" bindtap="callCustomer">
-      <text class="phone-icon">📞</text>
+      <image class="phone-icon" src="/images/ui/phone.png" mode="aspectFit" />
       <text>{{customer.phone || '未填写手机号'}}</text>
     </view>
     <view class="info-stats">
@@ -49,7 +49,7 @@
         </view>
       </block>
       <view wx:else class="empty">
-        <text class="empty-icon">🛒</text>
+        <image class="empty-icon" src="/images/ui/grape.png" mode="aspectFit" />
         {{loading ? '加载中...' : '暂无消费记录'}}
       </view>
     </view>

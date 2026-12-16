@@ -1,34 +1,7 @@
 /* pages/shop/profile/profile.wxss 我的 */
 .page-profile {
   min-height: 100vh;
-  padding-bottom: 120rpx;
-}
-
-/* 用户卡 */
-.user-card {
-  background: linear-gradient(135deg, #7BC47F 0%, #5BA85F 100%);
-  padding: 56rpx 40rpx;
-  color: #fff;
-  display: flex;
-  align-items: center;
-  border-radius: 0 0 32rpx 32rpx;
-}
-
-.user-avatar {
-  width: 112rpx;
-  height: 112rpx;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.25);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 60rpx;
-  margin-right: 28rpx;
-}
-
-.user-name {
-  font-size: 36rpx;
-  font-weight: 600;
+  padding-bottom: var(--tabs-space);
 }
 
 .user-id {
@@ -51,12 +24,6 @@
 
 .menu-item:last-child {
   border-bottom: none;
-}
-
-.menu-icon {
-  font-size: 40rpx;
-  width: 56rpx;
-  text-align: center;
 }
 
 .menu-text {
@@ -82,9 +49,8 @@
 }
 
 .share-title {
-  font-size: 32rpx;
-  font-weight: 600;
-  color: var(--text);
+  font: 700 34rpx var(--title);
+  color: var(--heading);
 }
 
 .share-sub {
@@ -99,6 +65,9 @@
 }
 
 .share-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex: 1;
   height: 88rpx;
   line-height: 88rpx;
@@ -118,7 +87,8 @@
 
 .share-btn-icon {
   margin-right: 8rpx;
-  font-size: 32rpx;
+  width: 34rpx;
+  height: 34rpx;
 }
 
 /* 二维码弹窗 */

@@ -6,14 +6,17 @@
 
 /* 金额卡 */
 .amount-card {
-  background: linear-gradient(135deg, #7BC47F 0%, #5BA85F 100%);
+  background: var(--primary-light);
   padding: 48rpx 40rpx 40rpx;
-  color: #fff;
-  border-radius: 0 0 32rpx 32rpx;
+  color: var(--heading);
+  border-radius: 24rpx;
+  margin: 24rpx 24rpx 0;
 }
 
 .amount-num {
-  font-size: 64rpx;
+  font-family: var(--number);
+  overflow-wrap: anywhere;
+  font-size: 58rpx;
   font-weight: 700;
 }
 
@@ -39,7 +42,7 @@
   display: flex;
   align-items: center;
   margin-top: 24rpx;
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(255,255,255,.55);
   padding: 16rpx 24rpx;
   border-radius: 24rpx;
 }
@@ -64,7 +67,7 @@
 /* 商品明细 */
 .goods-item {
   padding: 24rpx 0;
-  border-bottom: 2rpx solid var(--border);
+  border-bottom: 1rpx solid var(--border);
 }
 
 .goods-item:last-child {
@@ -90,7 +93,7 @@
 
 .goods-sub {
   font-size: 30rpx;
-  color: var(--danger);
+  color: var(--heading);
   font-weight: 600;
 }
 

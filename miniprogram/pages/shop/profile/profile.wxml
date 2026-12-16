@@ -2,7 +2,7 @@
 <view class="page-profile">
   <!-- 用户卡 -->
   <view class="user-card">
-    <view class="user-avatar">☺</view>
+    <view class="user-avatar"><image class="avatar-icon" src="/images/ui/person.png" mode="aspectFit" /></view>
     <view class="user-info">
       <view class="user-name">您好，顾客</view>
       <view class="user-id" bindlongpress="onLongPressId">ID：{{openidMasked}}</view>
@@ -12,23 +12,18 @@
   <view class="container">
     <!-- 功能入口 -->
     <view class="card menu-card">
-      <view class="menu-item" bindtap="goOrders">
-        <text class="menu-icon">📜</text>
-        <text class="menu-text">我的订单</text>
+      <navigator class="menu-item" url="/pages/shop/recipient/recipient">
+        <image class="menu-icon" src="/images/ui/pin.png" mode="aspectFit" />
+        <text class="menu-text">信息管理</text>
         <text class="menu-arrow">›</text>
-      </view>
-      <view class="menu-item" bindtap="goCart">
-        <text class="menu-icon">🛒</text>
-        <text class="menu-text">购物车</text>
-        <text class="menu-arrow">›</text>
-      </view>
+      </navigator>
       <view class="menu-item" bindtap="onContact">
-        <text class="menu-icon">📞</text>
+        <image class="menu-icon" src="/images/ui/phone.png" mode="aspectFit" />
         <text class="menu-text">联系商家</text>
         <text class="menu-arrow">›</text>
       </view>
       <view class="menu-item" bindtap="onAbout">
-        <text class="menu-icon">ℹ</text>
+        <image class="menu-icon" src="/images/ui/info.png" mode="aspectFit" />
         <text class="menu-text">关于我们</text>
         <text class="menu-arrow">›</text>
       </view>
@@ -40,11 +35,11 @@
       <view class="share-sub">分享太白香印葡萄，让更多人品尝自然好味道</view>
       <view class="share-actions">
         <button class="share-btn" open-type="share">
-          <text class="share-btn-icon">💬</text>
+          <image class="share-btn-icon" src="/images/ui/share.png" mode="aspectFit" />
           <text>转发给好友</text>
         </button>
         <button class="share-btn" bindtap="onGenQrcode">
-          <text class="share-btn-icon">📋</text>
+          <image class="share-btn-icon" src="/images/ui/qr.png" mode="aspectFit" />
           <text>生成二维码</text>
         </button>
       </view>
@@ -63,12 +58,12 @@
     <!-- 老板入口 -->
     <view wx:if="{{isBoss}}" class="card">
       <view class="menu-item boss-item" bindtap="goBoss">
-        <text class="menu-icon">👔</text>
+        <image class="menu-icon" src="/images/ui/desk.png" mode="aspectFit" />
         <text class="menu-text">进入记账后台</text>
         <text class="menu-arrow">›</text>
       </view>
       <view class="menu-item" bindtap="logoutBoss">
-        <text class="menu-icon">🚪</text>
+        <image class="menu-icon" src="/images/ui/exit.png" mode="aspectFit" />
         <text class="menu-text">退出老板身份</text>
         <text class="menu-arrow">›</text>
       </view>

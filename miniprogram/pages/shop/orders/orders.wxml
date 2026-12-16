@@ -10,23 +10,30 @@
   </view>
 
   <view class="container">
-    <view wx:if="{{!loading && orders.length === 0}}" class="empty">
-      <text class="empty-icon">📜</text>
+    <view class="loading-tip" wx:if="{{loading && !orders.length}}">订单加载中…</view>
+    <view class="empty" wx:elif="{{loadFailed}}">订单加载失败<text class="retry" bindtap="loadOrders">重新加载</text></view>
+    <view wx:elif="{{!loading && orders.length === 0}}" class="empty">
+      <image class="empty-icon" src="/images/ui/orders.png" mode="aspectFit" />
       暂无订单
     </view>
 
-    <view class="order-card" wx:for="{{orders}}" wx:key="_id" data-id="{{item._id}}" bindtap="goDetail">
+    <view class="order-card card" wx:for="{{orders}}" wx:key="_id" data-id="{{item._id}}" bindtap="goDetail">
       <view class="order-head">
         <text class="order-no">订单号 {{item.orderNo}}</text>
-        <text class="order-status {{statusMap[item.status].cls}}">{{statusMap[item.status].label}}</text>
+        <text class="order-status {{statusMap[item.status].cls}}">{{item.pendingLabel || statusMap[item.status].label}}</text>
       </view>
-      <view class="order-summary">{{item.summary}}</view>
+      <view class="order-summary">
+        <image wx:if="{{item.items && item.items.length && item.items[0].image}}" class="order-thumb" src="{{item.items[0].image}}" mode="aspectFill" />
+        <view wx:else class="order-thumb placeholder"><image class="placeholder-icon" src="/images/ui/grape.png" mode="aspectFit" /></view>
+        <text>{{item.summary}}</text>
+      </view>
       <view class="order-foot">
         <text class="order-time">{{item.timeText}}</text>
         <text class="order-total">￥{{item.totalText}}</text>
       </view>
       <view wx:if="{{item.status === 'pending'}}" class="order-action">
-        <text class="text-primary">去支付 ›</text>
+        <text wx:if="{{item.expired}}">{{item.pendingHint}}</text>
+        <text wx:else class="text-primary" catchtap="onPay" data-id="{{item._id}}">{{busy === item._id ? '支付中…' : '去支付 ›'}}</text>
       </view>
     </view>
   </view>

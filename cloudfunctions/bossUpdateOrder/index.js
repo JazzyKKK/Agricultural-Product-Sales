@@ -9,6 +9,8 @@ const path = require('path');
 
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
 const db = cloud.database();
+const _ = db.command;
+const pay = require('./wxpay');
 
 const COL_ORDER = 'orders';
 const BOSS_PASSWORD = '816919';  // 与前端 app.js 保持一致
@@ -115,6 +117,77 @@ async function uploadShippingToWx(wxPayConfig, orderNo, openid, waybillType, way
   return res;
 }
 
+// 删除待付款订单：先核实微信侧支付状态，再在事务内回补库存后删除。
+// 继续支付上线后，pending 不再等于「未付钱」，必须区别对待。
+async function deletePendingOrder(orderId) {
+  const { data: order } = await db.collection(COL_ORDER).doc(orderId).get();
+  if (!order) return { code: 'FAIL', msg: '订单不存在' };
+  if (order.status !== 'pending' || order.payStatus === 'paid') {
+    return { code: 'FAIL', msg: '仅确认未付款的订单可删除' };
+  }
+
+  // 发起过支付的订单必须先向微信核实，避免钱已收、单被删。
+  if (order.paymentAttempted !== false) {
+    const config = pay.loadConfig();
+    if (!config) return { code: 'FAIL', msg: '支付配置未完成，无法核实支付状态，暂不可删除' };
+    let result;
+    try {
+      result = await pay.query(config, order);
+    } catch (err) {
+      console.error('[bossUpdateOrder] 删除前查单失败:', err.message);
+      return { code: 'FAIL', msg: '支付状态核实失败，请稍后重试' };
+    }
+    if (result && result.trade_state === 'SUCCESS') {
+      await db.collection(COL_ORDER).doc(orderId).update({
+        data: {
+          status: 'paid', payStatus: 'paid', closing: false,
+          transactionId: result.transaction_id || '',
+          payTime: result.success_time ? new Date(result.success_time) : db.serverDate()
+        }
+      });
+      return { code: 'FAIL', msg: '该订单已支付，不能删除' };
+    }
+    if (result && result.trade_state === 'USERPAYING') {
+      return { code: 'FAIL', msg: '顾客正在支付，请稍后再试' };
+    }
+    if (result && !['NOTPAY', 'CLOSED'].includes(result.trade_state)) {
+      return { code: 'FAIL', msg: '支付状态确认中，请稍后重试' };
+    }
+    if (result && result.trade_state === 'NOTPAY') {
+      try {
+        await pay.close(config, order);
+      } catch (err) {
+        console.error('[bossUpdateOrder] 关闭微信订单失败:', err.message);
+        return { code: 'FAIL', msg: '关闭微信订单失败，请稍后重试' };
+      }
+    }
+  }
+
+  // 事务内二次确认状态并回补库存；商品已被删除时跳过，避免整笔事务回退。
+  let removed = false;
+  await db.runTransaction(async tx => {
+    const ref = tx.collection(COL_ORDER).doc(orderId);
+    const { data: current } = await ref.get();
+    if (!current || current.status !== 'pending' || current.payStatus === 'paid') return;
+    for (const it of current.items || []) {
+      let product = null;
+      try {
+        const res = await tx.collection('products').doc(it.productId).get();
+        product = res && res.data;
+      } catch (err) {
+        product = null;
+      }
+      if (!product) continue;
+      await tx.collection('products').doc(it.productId).update({ data: { stock: _.inc(it.qty) } });
+    }
+    await ref.remove();
+    removed = true;
+  });
+  if (!removed) return { code: 'FAIL', msg: '订单状态已变化，请刷新后重试' };
+  console.log('[bossUpdateOrder] 订单已删除并回补库存:', orderId);
+  return { code: 'OK', msg: '订单已删除，库存已回补', status: 'delete' };
+}
+
 exports.main = async (event, context) => {
   const { orderId, status, password, shippingCompany, trackingNumber } = event;
   if (!orderId || !status) {
@@ -139,14 +212,9 @@ exports.main = async (event, context) => {
       return { code: 'FAIL', msg: '订单不存在' };
     }
 
-    // 删除订单：仅允许删除未付款（pending）的订单，避免误删已支付订单
+    // 删除订单：仅允许删除确认未付款的订单，删除前关闭微信订单并在事务内回补库存
     if (status === 'delete') {
-      if (order.status !== 'pending') {
-        return { code: 'FAIL', msg: '仅未付款的订单可删除' };
-      }
-      await db.collection(COL_ORDER).doc(orderId).remove();
-      console.log('[bossUpdateOrder] 订单已删除:', orderId);
-      return { code: 'OK', msg: '订单已删除', status: 'delete' };
+      return await deletePendingOrder(orderId);
     }
 
     // 构造更新数据

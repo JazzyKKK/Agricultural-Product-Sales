@@ -27,7 +27,7 @@ App({
       traceUser: true
     });
     this.loadCart();
-    this.login();
+    this.loginReady = this.login();
   },
 
   // 静默登录，获取 openid 并判定角色

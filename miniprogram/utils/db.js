@@ -1,6 +1,7 @@
 // utils/db.js 云开发数据库访问封装
 // 金额一律以「分」存储，避免浮点误差。
 
+const { formatTime } = require('./util');
 let _db = null;
 let _command = null;
 
@@ -164,7 +165,7 @@ const getSale = (id) => {
 };
 
 // 销售流水（分页 + 可选筛选）
-const listSales = ({ page = 1, pageSize = 20, customerId, startTs, endTs } = {}) => {
+const listSales = ({ page = 1, pageSize = 20, offset, customerId, startTs, endTs } = {}) => {
   const where = {};
   if (customerId) where.customerId = customerId;
   if (startTs && endTs) where.saleDate = getCommand().gte(new Date(startTs)).and(getCommand().lte(new Date(endTs)));
@@ -173,8 +174,8 @@ const listSales = ({ page = 1, pageSize = 20, customerId, startTs, endTs } = {})
 
   return getDb().collection(COL.SALE)
     .where(where)
-    .orderBy('saleDate', 'desc')
-    .skip((page - 1) * pageSize)
+    .orderBy('saleDate', 'desc').orderBy('_id', 'desc')
+    .skip(offset === undefined ? (page - 1) * pageSize : offset)
     .limit(pageSize)
     .get()
     .then(res => res.data);
@@ -202,35 +203,30 @@ const statByRange = (startTs, endTs) => {
   const startDate = new Date(startTs);
   const endDate = new Date(endTs);
 
-  // 1. 线下记账（sales）
-  const salePromise = getDb().collection(COL.SALE)
-    .where({ saleDate: getCommand().gte(startDate).and(getCommand().lte(endDate)) })
-    .field({ totalAmount: true, saleDate: true, items: true })
-    .orderBy('saleDate', 'asc')
-    .limit(1000)
-    .get()
-    .then(res => res.data || [])
-    .catch(() => []);
-
-  // 2. 线上已支付订单（orders）—— 只统计已支付的：paid/shipped/done
-  const orderPromise = getDb().collection(COL.ORDER)
-    .where({
-      createTime: getCommand().gte(startDate).and(getCommand().lte(endDate)),
-      status: getCommand().in(['paid', 'shipped', 'done'])
-    })
-    .field({ totalAmount: true, createTime: true, items: true, status: true })
-    .orderBy('createTime', 'asc')
-    .limit(1000)
-    .get()
-    .then(res => res.data || [])
-    .catch(() => []);
+  // 按页读取，任一渠道查询失败时不展示不完整的销售额。
+  async function readRows(collection, field, filter) {
+    const rows = [];
+    const pageSize = 20;
+    for (;;) {
+      const res = await getDb().collection(collection)
+        .where({ [field]: getCommand().gte(startDate).and(getCommand().lte(endDate)), ...filter })
+        .field({ totalAmount: true, [field]: true, items: true })
+        .orderBy(field, 'asc').orderBy('_id', 'asc')
+        .skip(rows.length).limit(pageSize).get();
+      rows.push(...res.data);
+      if (res.data.length < pageSize) return rows;
+    }
+  }
+  const salePromise = readRows(COL.SALE, 'saleDate', {});
+  const orderPromise = readRows(COL.ORDER, 'createTime', {
+    status: getCommand().in(['paid', 'shipped', 'done'])
+  });
 
   return Promise.all([salePromise, orderPromise]).then(([sales, orders]) => {
     let totalAmount = 0;
     let totalOrders = 0;
-    const byDay = {};        // { 'M/D': amount }
+    const byDay = {}; // YYYY-MM-DD
     const byProduct = {};    // { name: { qty, amount, category } }
-    const byChannel = { online: 0, offline: 0 }; // 分渠道金额
 
     // 统一聚合函数：把一笔流水/订单计入统计
     const aggregate = (record, dateField) => {
@@ -238,7 +234,7 @@ const statByRange = (startTs, endTs) => {
       totalAmount += amt;
       totalOrders += 1;
       const d = new Date(record[dateField]);
-      const key = `${d.getMonth() + 1}/${d.getDate()}`;
+      const key = formatTime(d, 'YYYY-MM-DD');
       byDay[key] = (byDay[key] || 0) + amt;
       (record.items || []).forEach(it => {
         if (!byProduct[it.name]) byProduct[it.name] = { qty: 0, amount: 0, category: it.category };
@@ -247,18 +243,9 @@ const statByRange = (startTs, endTs) => {
       });
     };
 
-    sales.forEach(s => { aggregate(s, 'saleDate'); byChannel.offline += Number(s.totalAmount) || 0; });
-    orders.forEach(o => { aggregate(o, 'createTime'); byChannel.online += Number(o.totalAmount) || 0; });
-
-    return {
-      totalAmount,
-      totalOrders,
-      byDay,
-      byProduct,
-      byChannel,
-      offlineCount: sales.length,
-      onlineCount: orders.length
-    };
+    sales.forEach(s => aggregate(s, 'saleDate'));
+    orders.forEach(o => aggregate(o, 'createTime'));
+    return { totalAmount, totalOrders, byDay, byProduct };
   });
 };
 
@@ -301,13 +288,13 @@ const listMyOrders = (openid, status) => {
 };
 
 // 老板查所有订单
-const listAllOrders = ({ status, page = 1, pageSize = 20 } = {}) => {
+const listAllOrders = ({ status, offset, page = 1, pageSize = 20 } = {}) => {
   const where = {};
   if (status && status !== 'all') where.status = status;
   return getDb().collection(COL.ORDER)
     .where(where)
-    .orderBy('createTime', 'desc')
-    .skip((page - 1) * pageSize)
+    .orderBy('createTime', 'desc').orderBy('_id', 'desc')
+    .skip(offset === undefined ? (page - 1) * pageSize : offset)
     .limit(pageSize)
     .get()
     .then(res => res.data);

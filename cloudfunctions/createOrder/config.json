@@ -1,4 +1,5 @@
 {
+  "triggers": [{ "name": "expireOrders", "type": "timer", "config": "0 * * * * * *" }],
   "permissions": {
     "openapi": [],
     "pay": true

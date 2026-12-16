@@ -1,13 +1,13 @@
 /* pages/shop/detail/detail.wxss 商品详情 */
 .page-detail {
   min-height: 100vh;
-  padding-bottom: 140rpx;
+  padding-bottom: calc(156rpx + env(safe-area-inset-bottom));
 }
 
 .detail-image-wrap {
   width: 100%;
   height: 600rpx;
-  background: #F0F2F5;
+  background: var(--primary-light);
 }
 
 .detail-image {
@@ -15,32 +15,13 @@
   height: 100%;
 }
 
-.detail-image.placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 160rpx;
-}
-
-.detail-name {
-  font-size: 36rpx;
-  font-weight: 600;
-  margin-bottom: 16rpx;
-}
-
-.detail-tags {
-  display: flex;
-  align-items: center;
-  margin-bottom: 16rpx;
-}
-
-.detail-spec {
-  font-size: 24rpx;
-  color: var(--text-light);
-  margin-left: 12rpx;
-}
-
+.intro { margin: -78rpx -24rpx 24rpx; position: relative; padding: 38rpx 36rpx; border: 0; border-radius: 42rpx 42rpx 24rpx 24rpx; }
+.detail-name { font: 700 40rpx/1.4 var(--title); color: var(--heading); word-break: break-all; }
+.detail-spec { display: inline-block; background: var(--primary-light); color: var(--primary-dark); border-radius: 24rpx; padding: 7rpx 20rpx; font-size: 25rpx; margin-top: 16rpx; }
+.quantity { display: flex; align-items: center; justify-content: space-between; }
+.quantity .card-title { margin: 0; }
 .detail-price-row {
+  margin-top: 16rpx;
   display: flex;
   align-items: baseline;
   margin-bottom: 16rpx;
@@ -68,38 +49,6 @@
   white-space: pre-line;
 }
 
-/* 数量选择器 */
-.stepper {
-  display: flex;
-  align-items: center;
-  margin-top: 16rpx;
-}
-
-.step-btn {
-  width: 64rpx;
-  height: 64rpx;
-  line-height: 60rpx;
-  text-align: center;
-  border: 2rpx solid var(--border);
-  border-radius: 8rpx;
-  font-size: 36rpx;
-  color: var(--text);
-}
-
-.step-btn.disabled {
-  color: var(--text-light);
-}
-
-.step-input {
-  width: 100rpx;
-  height: 64rpx;
-  text-align: center;
-  border-top: 2rpx solid var(--border);
-  border-bottom: 2rpx solid var(--border);
-  font-size: 28rpx;
-  margin: 0 -2rpx;
-}
-
 /* 底部操作栏 */
 .bottom-bar {
   position: fixed;
@@ -110,7 +59,7 @@
   padding: 16rpx 24rpx;
   padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
   background: #fff;
-  box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.06);
+  border-top: 1rpx solid var(--border);
   z-index: 100;
 }
 

@@ -15,6 +15,7 @@
         </view>
         <text class="cust-clear" bindtap="clearCustomer">更换</text>
       </view>
+      <view class="field-error" wx:if="{{showValidation && items.length && !customer && !isWalkIn}}">请选择客户或散客</view>
       <view class="walkin-tip" wx:if="{{!customer && !isWalkIn}}">
         <text bindtap="setWalkIn" class="walkin-btn">记为散客</text>
       </view>
@@ -51,12 +52,13 @@
               <text class="field-unit">{{item.unit}}</text>
             </view>
           </view>
+          <view class="field-error qty-error" wx:if="{{showValidation && (!item.qty || item.qty <= 0)}}">数量需大于 0</view>
           <view class="item-sub">小计 ￥{{item.price * item.qty / 100}}</view>
         </view>
       </block>
       <view wx:else class="empty">
-        <text class="empty-icon">🛒</text>
-        点击右上角添加商品
+        <image class="empty-icon" src="/images/ui/cart.png" mode="aspectFit" />
+        {{showValidation ? '请添加销售商品' : '点击右上角添加商品'}}
       </view>
     </view>
 
@@ -94,6 +96,7 @@
       <text class="sheet-close" bindtap="closeCustomerPicker">✕</text>
     </view>
     <view class="sheet-search">
+      <image class="search-icon" src="/images/ui/search.png" mode="aspectFit" />
       <input class="search-input" placeholder="搜索姓名 / 手机号" value="{{customerKeyword}}" bindinput="onCustomerKeywordInput" confirm-type="search" />
       <text class="sheet-add" bindtap="goAddCustomer">+ 新建</text>
     </view>

@@ -1,4 +1,5 @@
 {
   "navigationBarTitleText": "太白香印葡萄",
-  "usingComponents": {}
+  "usingComponents": {},
+  "navigationStyle": "custom"
 }

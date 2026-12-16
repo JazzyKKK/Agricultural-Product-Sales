@@ -1,0 +1,13 @@
+<view class="container">
+  <view wx:if="{{!recipientReady}}" class="loading-tip">正在读取收货信息…</view>
+  <view wx:elif="{{!canSave}}" class="empty">暂时无法获取顾客身份，请稍后重新进入小程序。</view>
+  <block wx:else>
+    <view class="card">
+      <view class="card-title">收货信息</view>
+      <include src="../recipientFields.wxml" />
+    </view>
+    <view class="save-tip">本机只保留最近一份收货信息</view>
+    <button class="btn btn-primary btn-block save-btn" bindtap="onSave">保存收货信息</button>
+    <button wx:if="{{hasSaved}}" class="btn btn-block clear-btn" bindtap="onClear">清空收货信息</button>
+  </block>
+</view>

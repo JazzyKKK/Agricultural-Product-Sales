@@ -4,6 +4,7 @@ const util = require('../../utils/util.js');
 
 Page({
   data: {
+    invalidField: '',
     list: [],
     filteredList: [],
     loading: false,
@@ -48,6 +49,7 @@ Page({
 
   openAdd() {
     this.setData({
+      invalidField: '',
       showForm: true,
       editingId: '',
       form: {
@@ -69,6 +71,7 @@ Page({
     const p = this.data.list.find(x => x._id === id);
     if (!p) return;
     this.setData({
+      invalidField: '',
       showForm: true,
       editingId: id,
       form: {
@@ -90,7 +93,7 @@ Page({
   },
 
   onNameInput(e) {
-    this.setData({ 'form.name': e.detail.value });
+    this.setData({ invalidField: '', 'form.name': e.detail.value });
   },
 
   onSpecInput(e) {
@@ -98,7 +101,7 @@ Page({
   },
 
   onPriceInput(e) {
-    this.setData({ 'form.price': e.detail.value });
+    this.setData({ invalidField: '', 'form.price': e.detail.value });
   },
 
   onUnitInput(e) {
@@ -154,11 +157,13 @@ Page({
   async onSave() {
     const f = this.data.form;
     if (!f.name.trim()) {
+      this.setData({ invalidField: 'name' });
       wx.showToast({ title: '请填写商品名称', icon: 'none' });
       return;
     }
     const price = util.yuanToFen(f.price);
     if (price <= 0) {
+      this.setData({ invalidField: 'price' });
       wx.showToast({ title: '请填写正确的单价', icon: 'none' });
       return;
     }

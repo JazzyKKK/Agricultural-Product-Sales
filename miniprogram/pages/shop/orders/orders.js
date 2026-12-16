@@ -2,6 +2,7 @@
 const app = getApp();
 const dbApi = require('../../../utils/db.js');
 const util = require('../../../utils/util.js');
+const payment = require('../../../utils/payment');
 
 Page({
   data: {
@@ -24,23 +25,40 @@ Page({
     }
   },
 
+  onHide() { this._hidden = true; payment.stop(this); },
+  onUnload() { this.onHide(); },
+
+  onPay(e) {
+    return payment.retry(this, e.currentTarget.dataset.id, () => this.loadOrders());
+  },
+
   onShow() {
+    this._hidden = false;
+    const bar = this.getTabBar && this.getTabBar();
+    if (bar) bar.setData({ selected: 1 });
     this.loadOrders();
   },
 
   // 等待 openid 就绪后加载订单
   loadOrders() {
-    this.setData({ loading: true });
+    payment.stop(this);
+    const request = this._request = {};
+    this.setData({ loading: true, loadFailed: false });
     const fetch = (openid) => {
       if (!openid) {
         this.setData({ orders: [], loading: false });
         return;
       }
       dbApi.listMyOrders(openid, this.data.activeKey || null).then(list => {
+        if (request !== this._request) return;
         const orders = (list || []).map(o => this.formatOrder(o));
-        this.setData({ orders, loading: false });
+        const visible = this.data.activeKey === 'pending'
+          ? orders.filter(o => o.status === 'pending' && !o.expired) : orders;
+        this.setData({ orders: visible, loading: false });
+        payment.watch(this, orders, () => this.loadOrders());
       }).catch(() => {
-        this.setData({ orders: [], loading: false });
+        if (request !== this._request) return;
+        this.setData({ orders: [], loading: false, loadFailed: true });
       });
     };
 
@@ -61,7 +79,7 @@ Page({
     if (items.length > 2) {
       summary = `${items[0].name}×${items[0].qty}，${items[1].name}×${items[1].qty} 等${items.length}件`;
     }
-    return Object.assign({}, o, {
+    return Object.assign({}, o, payment.pendingInfo(o), {
       totalText: util.formatMoney(o.totalAmount),
       timeText: util.formatTime(o.createTime),
       summary: summary || '无商品'

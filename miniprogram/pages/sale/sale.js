@@ -4,6 +4,7 @@ const util = require('../../utils/util.js');
 
 Page({
   data: {
+    showValidation: false,
     customer: null,            // 选中的客户 { _id, name, phone }
     isWalkIn: false,           // 散客
     items: [],                 // 销售明细
@@ -216,16 +217,19 @@ Page({
   async submit() {
     if (this.data.submitting) return;
     if (!this.data.items.length) {
+      this.setData({ showValidation: true });
       wx.showToast({ title: '请添加销售商品', icon: 'none' });
       return;
     }
     if (!this.data.customer && !this.data.isWalkIn) {
+      this.setData({ showValidation: true });
       wx.showToast({ title: '请选择客户或散客', icon: 'none' });
       return;
     }
     // 校验数量
     for (const it of this.data.items) {
       if (!it.qty || it.qty <= 0) {
+        this.setData({ showValidation: true });
         wx.showToast({ title: `${it.name} 数量需大于0`, icon: 'none' });
         return;
       }

@@ -3,7 +3,7 @@
   <!-- 顶部搜索 + 新增 -->
   <view class="top-bar">
     <view class="search-box">
-      <text class="search-icon">🔍</text>
+      <image class="search-icon" src="/images/ui/search.png" mode="aspectFit" />
       <input class="search-input" placeholder="搜索姓名/手机号" value="{{keyword}}" bindinput="onKeywordInput" confirm-type="search" />
     </view>
     <view class="add-btn" bindtap="goAdd">＋</view>
@@ -22,12 +22,12 @@
           </view>
         </view>
         <view class="cust-call {{item.phone ? '' : 'disabled'}}" catchtap="callCustomer" data-phone="{{item.phone}}">
-          <text class="call-icon">📞</text>
+          <image class="call-icon" src="/images/ui/phone.png" mode="aspectFit" />
         </view>
       </view>
     </block>
     <view wx:else class="empty">
-      <text class="empty-icon">🍇</text>
+      <image class="empty-icon" src="/images/ui/customers.png" mode="aspectFit" />
       {{loading ? '加载中...' : '暂无客户，点击右上角新增'}}
     </view>
   </view>

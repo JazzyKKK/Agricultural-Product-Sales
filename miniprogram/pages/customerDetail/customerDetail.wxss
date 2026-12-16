@@ -6,15 +6,17 @@
 
 /* 顶部信息卡 */
 .info-hero {
-  background: linear-gradient(135deg, #7BC47F 0%, #5BA85F 100%);
+  background: var(--primary-light);
   padding: 48rpx 40rpx 40rpx;
-  color: #fff;
-  border-radius: 0 0 32rpx 32rpx;
+  color: var(--heading);
+  border-radius: 24rpx;
+  margin: 24rpx 24rpx 0;
 }
 
 .info-name {
-  font-size: 40rpx;
-  font-weight: 700;
+  font: 700 36rpx/1.4 var(--title);
+  color: var(--heading);
+  padding: 10rpx 0;
 }
 
 .info-phone {
@@ -37,10 +39,13 @@
 }
 
 .info-cell {
+  min-width: 0;
   flex: 1;
 }
 
 .info-num {
+  font-family: var(--number);
+  overflow-wrap: anywhere;
   font-size: 44rpx;
   font-weight: 700;
 }
@@ -54,7 +59,7 @@
 .info-divider {
   width: 2rpx;
   height: 72rpx;
-  background: rgba(255, 255, 255, 0.3);
+  background: #cfddc0;
   margin: 0 20rpx;
 }
 
@@ -85,7 +90,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 24rpx 0;
-  border-bottom: 2rpx solid var(--border);
+  border-bottom: 1rpx solid var(--border);
 }
 
 .sale-item:last-child {
@@ -111,5 +116,5 @@
 .sale-amount {
   font-size: 32rpx;
   font-weight: 600;
-  color: var(--danger);
+  color: var(--heading);
 }

@@ -6,7 +6,7 @@
       <view class="card-title">商品清单</view>
       <view class="ck-item" wx:for="{{items}}" wx:key="productId">
         <image wx:if="{{item.image}}" class="ck-img" src="{{item.image}}" mode="aspectFill" />
-        <view wx:else class="ck-img placeholder">🍇</view>
+        <view wx:else class="ck-img placeholder"><image class="placeholder-icon" src="/images/ui/grape.png" mode="aspectFit" /></view>
         <view class="ck-info">
           <view class="ck-name">{{item.name}}</view>
           <view wx:if="{{item.spec}}" class="ck-spec">{{item.spec}}</view>
@@ -22,22 +22,12 @@
     <!-- 收货信息 -->
     <view class="card">
       <view class="card-title">收货信息</view>
-      <view class="form-group">
-        <text class="form-label">姓名</text>
-        <input class="form-input" placeholder="收货人姓名" value="{{customerName}}" bindinput="onNameInput" />
-      </view>
-      <view class="form-group">
-        <text class="form-label">手机号</text>
-        <input class="form-input" type="number" placeholder="联系电话" value="{{phone}}" bindinput="onPhoneInput" />
-      </view>
-      <view class="form-group">
-        <text class="form-label">地址</text>
-        <textarea class="form-input" placeholder="详细收货地址" value="{{address}}" bindinput="onAddressInput" auto-height />
-      </view>
+      <include src="../recipientFields.wxml" />
       <view class="form-group">
         <text class="form-label">备注</text>
         <input class="form-input" placeholder="选填" value="{{remark}}" bindinput="onRemarkInput" />
       </view>
+      <view class="recipient-tip" wx:if="{{canSave}}">下单成功后，信息将保存在本机，可在「我的」中管理。</view>
     </view>
   </view>
 

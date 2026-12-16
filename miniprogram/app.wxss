@@ -1,23 +1,28 @@
-/* app.wxss 全局样式 —— 阳光玫瑰主题 */
+@import "./styles/title.wxss";
 
 page {
-  --primary: #7BC47F;
-  --primary-dark: #5BA85F;
-  --primary-light: #E8F5E9;
-  --accent: #F4A261;
-  --text: #1A1A1A;
-  --text-secondary: #666666;
-  --text-light: #999999;
-  --border: #EEEEEE;
-  --bg: #F7F8FA;
-  --danger: #E64340;
+  --primary: #4C9A00;
+  --primary-dark: #376B0B;
+  --primary-light: #EBF2E1;
+  --heading: #203D0D;
+  --leaf: #9ABD77;
+  --accent: #557A25;
+  --text: #333333;
+  --text-secondary: #666;
+  --text-light: #808080;
+  --border: #E7EAE4;
+  --bg: #F7F8F5;
+  --danger: #E53935;
+  --title: "GardenTitle", "Songti SC", "Noto Serif SC", SimSun, serif;
+  --number: "Times New Roman", "Songti SC", serif;
+  --tabs-space: calc(132rpx + env(safe-area-inset-bottom));
   background-color: var(--bg);
   color: var(--text);
   font-size: 28rpx;
   font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 
-view, text, button, input, textarea {
+view, text, button, input, textarea, image, scroll-view {
   box-sizing: border-box;
 }
 
@@ -29,15 +34,15 @@ view, text, button, input, textarea {
 /* 卡片 */
 .card {
   background: #ffffff;
-  border-radius: 20rpx;
+  border-radius: 24rpx;
   padding: 28rpx;
   margin-bottom: 24rpx;
-  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+  border: 1rpx solid var(--border);
 }
 
 .card-title {
-  font-size: 30rpx;
-  font-weight: 600;
+  color: var(--heading);
+  font: 700 34rpx/1.4 var(--title);
   margin-bottom: 20rpx;
   display: flex;
   align-items: center;
@@ -45,6 +50,7 @@ view, text, button, input, textarea {
 }
 
 .card-title .more {
+  font-family: sans-serif;
   font-size: 24rpx;
   color: var(--text-light);
   font-weight: 400;
@@ -109,6 +115,8 @@ view, text, button, input, textarea {
 
 .form-input {
   flex: 1;
+  min-width: 0;
+  min-height: 56rpx;
   color: var(--text);
 }
 
@@ -133,7 +141,7 @@ view, text, button, input, textarea {
 .text-bold { font-weight: 600; }
 
 .price {
-  color: var(--danger);
+  color: var(--primary-dark);
   font-weight: 600;
 }
 
@@ -146,8 +154,10 @@ view, text, button, input, textarea {
 }
 
 .empty-icon {
-  font-size: 80rpx;
-  margin-bottom: 16rpx;
+  width: 92rpx;
+  height: 92rpx;
+  margin: 0 auto 24rpx;
+  opacity: .6;
   display: block;
 }
 
@@ -163,20 +173,52 @@ view, text, button, input, textarea {
   border-bottom: none;
 }
 
-/* 浮动按钮 */
-.fab {
-  position: fixed;
-  right: 40rpx;
-  bottom: 140rpx;
-  width: 100rpx;
-  height: 100rpx;
-  border-radius: 50%;
-  background: var(--primary);
-  color: #fff;
-  font-size: 60rpx;
+.placeholder {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8rpx 24rpx rgba(123, 196, 127, 0.5);
-  z-index: 100;
+  background: var(--primary-light);
 }
+.placeholder-icon { width: 52%; height: 52%; opacity: .65; }
+.btn:active, .menu-item:active, .entry-item:active, .quick-item:active, .product-card:active { opacity: .72; }
+.btn-disabled { opacity: .48; }
+.loading-tip { padding: 44rpx 0; text-align: center; font-size: 26rpx; color: var(--text-light); }
+.retry { display: block; padding: 20rpx; color: var(--primary-dark); }
+
+/* 两端个人中心 */
+.user-card {
+  margin: 24rpx 24rpx 0;
+  padding: 40rpx 32rpx;
+  border-radius: 26rpx;
+  display: flex;
+  align-items: center;
+  background: var(--primary-light);
+  color: var(--heading);
+}
+.user-avatar { display: flex; align-items: center; justify-content: center; width: 106rpx; height: 106rpx; background: #fff; border-radius: 50%; margin-right: 24rpx; }
+.avatar-icon { width: 60rpx; height: 60rpx; }
+.user-name, .user-title { font: 700 36rpx/1.4 var(--title); }
+.menu-icon, .entry-icon { width: 40rpx; height: 40rpx; }
+.entry-icon { margin-right: 22rpx; }
+
+/* 商品详情、购物车和线下销售共用的数量选择器 */
+.stepper { display: flex; align-items: center; }
+.step-btn { width: 58rpx; height: 58rpx; line-height: 54rpx; text-align: center; color: var(--primary-dark); font-size: 36rpx; border-radius: 50%; border: 2rpx solid var(--leaf); }
+.step-btn:last-child { background: var(--primary); border-color: var(--primary); color: white; }
+.step-btn.disabled { opacity: .4; }
+.step-input { width: 90rpx; height: 60rpx; font-size: 28rpx; text-align: center; }
+
+/* 顾客和商家订单 */
+.status-tabs { position: sticky; top: 0; z-index: 10; display: flex; background: white; padding: 0 14rpx; border-bottom: 1rpx solid var(--border); }
+.status-tab { position: relative; flex: 1; padding: 24rpx 0; color: var(--text-secondary); text-align: center; font-size: 27rpx; }
+.status-tab.active { color: var(--primary-dark); font-weight: 600; }
+.status-tab.active::after { content: ""; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 52rpx; height: 5rpx; background: var(--primary); border-radius: 4rpx; }
+.order-status.status-pending, .st-pending { background: #fff1ef; color: #be3026; }
+.order-status.status-paid, .st-paid { background: var(--primary-light); color: var(--primary-dark); }
+.order-status.status-shipped, .st-shipped { background: #edf5ef; color: #28704b; }
+.order-status.status-done, .order-status.status-closed, .st-done, .st-closed { background: #f4f4f4; color: #666; }
+.phone-icon, .call-icon, .search-icon { width: 34rpx; height: 34rpx; margin-right: 12rpx; }
+.call-icon { margin-right: 0; }
+
+.field-error { color: var(--danger); font-size: 24rpx; line-height: 1.5; padding: 8rpx 0 0 160rpx; }
+.ship-field .field-error { padding-left: 0; }

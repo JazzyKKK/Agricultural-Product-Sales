@@ -1,16 +1,17 @@
 // pages/shop/checkout/checkout.js 确认订单
 const app = getApp();
 const util = require('../../../utils/util.js');
-const dbApi = require('../../../utils/db.js');
+const { payOrder } = require('../../../utils/payment');
+const { emptyRecipient, recipientMethods, saveRecipient } = require('../../../utils/recipient');
 
 Page({
+  ...recipientMethods,
   data: {
+    invalidField: '',
     from: 'cart',
     items: [],     // 含 subtotalText、priceText、name、qty、spec、image
     totalText: '0.00',
-    customerName: '',
-    phone: '',
-    address: '',
+    ...emptyRecipient,
     remark: '',
     submitting: false,
     loading: true
@@ -19,6 +20,7 @@ Page({
   onLoad(query) {
     const from = query.from || 'cart';
     this.setData({ from });
+    this.loadRecipient();
     if (from === 'cart') {
       this.loadFromCart();
     } else {
@@ -85,18 +87,14 @@ Page({
   },
 
   // 表单输入
-  onNameInput(e) { this.setData({ customerName: e.detail.value }); },
-  onPhoneInput(e) { this.setData({ phone: e.detail.value }); },
-  onAddressInput(e) { this.setData({ address: e.detail.value }); },
   onRemarkInput(e) { this.setData({ remark: e.detail.value }); },
 
   // 提交订单
   onSubmit() {
     if (this.data.submitting) return;
-    const { customerName, phone, address, items, remark } = this.data;
-    if (!customerName.trim()) { wx.showToast({ title: '请填写收货人姓名', icon: 'none' }); return; }
-    if (!phone.trim()) { wx.showToast({ title: '请填写手机号', icon: 'none' }); return; }
-    if (!address.trim()) { wx.showToast({ title: '请填写收货地址', icon: 'none' }); return; }
+    const { items, remark } = this.data;
+    const recipient = this.validatedRecipient();
+    if (!recipient) return;
     if (!items.length) { wx.showToast({ title: '没有商品', icon: 'none' }); return; }
 
     this.setData({ submitting: true });
@@ -105,9 +103,7 @@ Page({
     // 传给云函数的 items 只含 productId 和 qty，价格由云函数核价
     const payload = {
       items: items.map(it => ({ productId: it.productId, qty: it.qty })),
-      customerName: customerName.trim(),
-      phone: phone.trim(),
-      address: address.trim(),
+      ...recipient,
       remark: (remark || '').trim()
     };
 
@@ -116,14 +112,14 @@ Page({
       data: payload
     }).then(res => {
       wx.hideLoading();
-      console.log('[createOrder] 云函数完整返回', JSON.stringify(res));
       const result = (res && res.result) ? res.result : {};
-      console.log('[createOrder] result=', result);
       if (!result || result.code !== 'OK') {
         this.setData({ submitting: false });
         wx.showToast({ title: (result && result.msg) || '下单失败', icon: 'none' });
         return;
       }
+      // 仅保存已建单时提交的资料，缓存异常不影响后续支付。
+      if (result.orderId) this.saveOrderRecipient(recipient);
       this.handlePayResult(result);
     }).catch(err => {
       console.error('下单失败', err);
@@ -133,100 +129,34 @@ Page({
     });
   },
 
-  // 处理支付结果（payment / payError）— 极端防御版
-  handlePayResult(result) {
-    this.setData({ submitting: false });
-    const safeResult = result || {};
-    const orderId = safeResult.orderId;
-    const payment = safeResult.payment;
-    const payError = safeResult.payError;
-    const debug = safeResult.debug;
+  async saveOrderRecipient(recipient) {
+    if (!app.globalData.openid) await app.loginReady;
+    if (!saveRecipient(recipient)) {
+      wx.showToast({ title: '已下单，收货信息未保存到本机', icon: 'none' });
+    }
+  },
 
-    console.log('[handlePayResult] orderId=', orderId, 'payment=', payment, 'payError=', payError, 'debug=', debug);
-
-    const clearCartAndGo = (paid = false) => {
-      if (this.data.from === 'cart') {
-        app.globalData.cart = [];
-        app.saveCart();
-      }
-      if (paid) {
-        // 支付成功 → 跳到支付成功页（简洁展示，不显示物流等复杂信息）
-        wx.redirectTo({ url: '/pages/shop/paySuccess/paySuccess' });
-      } else if (orderId) {
-        // 未支付/取消/异常 → 跳到订单详情页（待付款状态）
-        wx.redirectTo({ url: '/pages/shop/orderDetail/orderDetail?id=' + orderId });
-      } else {
-        wx.showToast({ title: '订单已创建', icon: 'none' });
-      }
-    };
-
-    // 路径 1：payment 对象存在且字段完整
-    if (payment && typeof payment === 'object') {
-      const ts = payment.timeStamp;
-      const pkg = payment.package;
-      const sign = payment.paySign;
-      if (ts && pkg && sign) {
-        console.log('[requestPayment] 调起支付，参数=', { timeStamp: ts, package: pkg, paySign: sign });
-        try {
-          wx.requestPayment({
-            timeStamp: String(ts),
-            nonceStr: String(payment.nonceStr || ''),
-            package: String(pkg),
-            signType: payment.signType || 'MD5',
-            paySign: String(sign),
-            success: () => {
-              console.log('[requestPayment] 支付成功');
-              // 支付成功后调用云函数标记订单为已支付
-              // 必须用云函数：前端 update 受安全规则限制（订单由云函数创建，_openid 不匹配）
-              if (orderId) {
-                wx.cloud.callFunction({
-                  name: 'markPaid',
-                  data: { orderId: orderId }
-                }).then(res => {
-                  console.log('[markPaid] 云函数返回:', JSON.stringify(res.result));
-                  clearCartAndGo(true);
-                }).catch(err => {
-                  console.error('[markPaid] 调用失败', err);
-                  wx.showToast({ title: '支付成功，订单状态同步中', icon: 'none', duration: 2000 });
-                  clearCartAndGo(true);
-                });
-              } else {
-                clearCartAndGo(true);
-              }
-            },
-            fail: (err) => {
-              console.warn('[requestPayment] 支付取消/失败', err);
-              wx.showToast({ title: '支付未完成，可稍后在订单中支付', icon: 'none', duration: 2500 });
-              clearCartAndGo();
-            }
-          });
-        } catch (e) {
-          console.error('[requestPayment] 调用异常', e);
-          wx.showToast({ title: '支付调用异常', icon: 'none' });
-          clearCartAndGo();
-        }
-        return;
-      }
-      // payment 存在但字段不全
-      console.error('[handlePayResult] payment 字段不全', payment);
-      wx.showToast({ title: '支付参数异常，订单待付款', icon: 'none', duration: 2500 });
-      clearCartAndGo();
+  async handlePayResult(result) {
+    const id = result.orderId;
+    if (!id) {
+      this.setData({ submitting: false });
+      wx.showToast({ title: '缺少订单号，请检查订单列表', icon: 'none' });
       return;
     }
-
-    // 路径 2：云函数返回了支付错误信息
-    if (payError) {
-      console.error('[handlePayResult] 支付错误:', payError, debug);
-      wx.showModal({
-        title: '支付暂不可用',
-        content: String(payError) + (debug ? '\n\n' + String(debug).slice(0, 300) : ''),
-        showCancel: false,
-        success: () => clearCartAndGo()
-      });
-      return;
+    // 已建单的商品从购物车移除，退出支付后直接在原订单续付。
+    if (this.data.from === 'cart') {
+      app.globalData.cart = [];
+      app.saveCart();
     }
-
-    // 路径 3：既无 payment 也无 payError，视为订单已创建
-    clearCartAndGo();
+    let url = '/pages/shop/orderDetail/orderDetail?id=' + id;
+    if (result.paymentAvailable !== false) {
+      try {
+        await payOrder(id, result);
+        url = '/pages/shop/paySuccess/paySuccess';
+      } catch (err) {
+        wx.showToast({ title: err.message || '请在订单中继续支付', icon: 'none', duration: 2400 });
+      }
+    }
+    wx.redirectTo({ url, fail: () => wx.switchTab({ url: '/pages/shop/orders/orders' }) });
   }
 });

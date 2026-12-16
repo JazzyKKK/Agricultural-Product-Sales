@@ -4,5 +4,6 @@
   "backgroundTextStyle": "dark",
   "usingComponents": {
     "boss-tab-bar": "/components/boss-tab-bar/boss-tab-bar"
-  }
+  },
+  "navigationStyle": "custom"
 }

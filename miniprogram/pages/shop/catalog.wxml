@@ -1,0 +1,61 @@
+<view class="loading-tip" wx:if="{{loading && !products.length}}">商品加载中…</view>
+<view class="empty" wx:elif="{{loadFailed}}">
+  商品加载失败
+  <text class="retry" bindtap="loadProducts">重新加载</text>
+</view>
+<view class="empty" wx:elif="{{!loading && (showStock ? !products.length : !filtered.length)}}">
+  <image class="empty-icon" src="/images/ui/grape.png" />
+  {{keyword ? '没有匹配的商品' : '暂无商品'}}
+</view>
+<view class="product-grid">
+  <view class="product-card" wx:for="{{showStock ? products : filtered}}" wx:key="_id" data-id="{{item._id}}" bindtap="goDetail">
+    <view class="product-image-wrap">
+      <image wx:if="{{item.image}}" class="product-image" src="{{item.image}}" mode="aspectFill" />
+      <view wx:else class="product-image placeholder"><image class="placeholder-icon" src="/images/ui/grape.png" mode="aspectFit" /></view>
+      <view wx:if="{{item.stock <= 0}}" class="sold-out">已售罄</view>
+    </view>
+    <view class="product-name">{{item.name}}</view>
+    <view wx:if="{{item.spec}}" class="product-spec">{{item.spec}}</view>
+    <view class="product-price-row">
+      <text class="price">¥{{item.priceText}}</text>
+      <text>/{{item.unit}}</text>
+      <view wx:if="{{item.stock > 0}}" class="cart-step plus quick-add" catchtap="addOne" data-id="{{item._id}}" aria-label="加入购物车">+</view>
+    </view>
+    <view wx:if="{{showStock && item.stock > 0}}" class="product-spec">库存 {{item.stock}}</view>
+  </view>
+</view>
+<block wx:if="{{cartCount > 0}}">
+  <view class="cart-space"></view>
+  <view wx:if="{{cartOpen}}" class="cart-shade" catchtouchmove="preventScroll" bindtap="toggleCart"></view>
+  <view class="cart-dock {{showStock ? 'no-tabs' : ''}} {{cartOpen ? 'expanded' : ''}}">
+    <block wx:if="{{cartOpen}}">
+      <view class="cart-heading">
+        <text>全部（{{cartCount}}件）</text>
+        <text class="cart-clear" bindtap="clearCart">清空</text>
+      </view>
+      <scroll-view scroll-y="{{true}}" class="cart-list" style="height: {{cartItems.length > 2 ? '44vh' : cartItems.length * 222 + 'rpx'}};">
+        <view class="cart-row" wx:for="{{cartItems}}" wx:key="productId">
+          <image class="cart-img" mode="aspectFill" src="{{item.image || '/images/ui/grape.png'}}" />
+          <view class="cart-info">
+            <view class="cart-name">{{item.name}}</view>
+            <view wx:if="{{item.spec}}" class="cart-spec">{{item.spec}}</view>
+            <view class="cart-controls">
+              <text class="cart-money">¥{{item.subtotal}}</text>
+              <view class="cart-step" bindtap="minusOne" data-id="{{item.productId}}" aria-label="减少数量">−</view>
+              <text class="cart-qty">{{item.qty}}</text>
+              <view class="cart-step plus" bindtap="addOne" data-id="{{item.productId}}" aria-label="增加数量">+</view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </block>
+    <view class="cart-pill">
+      <view class="cart-toggle" bindtap="toggleCart">
+        <view class="cart-bag"><image src="/images/ui/cart.png" /><text>{{cartCount}}</text></view>
+        <text class="cart-caption">{{cartOpen ? '收起' : '购物车'}}</text>
+        <text class="cart-total">¥{{cartTotal}}</text>
+      </view>
+      <view class="cart-check" bindtap="checkoutCart">去结算</view>
+    </view>
+  </view>
+</block>

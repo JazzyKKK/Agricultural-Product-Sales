@@ -1,0 +1,20 @@
+<template name="salesChart">
+  <view class="sales-chart">
+    <view class="chart-heading">{{chart.title}}<text>单位：元</text></view>
+    <view class="plot">
+      <view class="tick" wx:for="{{chart.axis}}" wx:key="*this" style="bottom: {{index * 25}}%;">
+        <text style="font-size: {{chart.tickSize}}rpx;">{{item}}</text>
+      </view>
+      <scroll-view class="plot-scroll" scroll-x="{{chart.scroll}}" scroll-left="{{chart.scroll ? 99999 : 0}}">
+        <view class="plot-bars" style="width: {{chart.width}};">
+          <view class="column" wx:for="{{chart.bars}}" wx:key="date">
+            <view class="bar {{item.today ? 'today' : ''}}" style="height: {{item.height}}%;">
+              <view class="bar-value" style="font-size: {{item.fontSize}}rpx;">{{item.displayText}}</view>
+            </view>
+            <view class="bar-day">{{item.date}}</view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</template>

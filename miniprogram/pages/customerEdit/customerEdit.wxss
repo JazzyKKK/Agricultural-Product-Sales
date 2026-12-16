@@ -1,7 +1,7 @@
 /* pages/customerEdit/customerEdit.wxss */
 .page-customer-edit {
   min-height: 100vh;
-  padding-bottom: 60rpx;
+  padding-bottom: calc(60rpx + env(safe-area-inset-bottom));
 }
 
 /* 备注 textarea 顶部对齐 */
@@ -14,7 +14,8 @@
 }
 
 .form-group-textarea textarea {
-  min-height: 120rpx;
+  min-height: 150rpx;
+  padding-top: 8rpx;
 }
 
 /* 保存按钮下方间距 */

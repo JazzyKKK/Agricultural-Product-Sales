@@ -19,6 +19,6 @@
 
   <view class="contact-section">
     <view class="contact-tip">如有问题请联系商家</view>
-    <view class="contact-phone" bindtap="callBoss">📞 13659270717</view>
+    <view class="contact-phone" bindtap="callBoss"><image class="phone-icon" src="/images/ui/phone.png" mode="aspectFit" />13659270717</view>
   </view>
 </view>

@@ -1,7 +1,10 @@
 <!-- pages/shopOrder/shopOrder.wxml -->
 <view class="page-shop-order">
-  <!-- 顶部状态筛选 -->
-  <view class="status-tabs">
+  <view class="channel-tabs">
+    <view wx:for="{{channels}}" wx:key="key" class="channel-tab {{channel === item.key ? 'selected' : ''}}"
+          data-key="{{item.key}}" bindtap="switchChannel">{{item.label}}</view>
+  </view>
+  <view wx:if="{{channel === 'online'}}" class="status-tabs">
     <view class="status-tab {{status === item.key ? 'active' : ''}}"
           wx:for="{{tabs}}" wx:key="key"
           data-key="{{item.key}}" bindtap="switchStatus">{{item.label}}</view>
@@ -9,10 +12,10 @@
 
   <view class="container">
     <block wx:if="{{list.length}}">
-      <view class="card order-card" wx:for="{{list}}" wx:key="_id">
+      <view class="card order-card" wx:for="{{list}}" wx:key="rowKey">
         <!-- 订单头：订单号 + 状态 -->
         <view class="order-head">
-          <view class="order-no">单号：{{item.orderNo}}</view>
+          <view class="order-no"><text class="source {{item.channel}}">{{item.channel === 'offline' ? '线下' : '线上'}}</text>{{item.orderNo}}</view>
           <text class="order-status {{item.statusCls}}">{{item.statusLabel}}</text>
         </view>
         <view class="order-time">{{item.timeText}}</view>
@@ -21,7 +24,7 @@
         <view class="order-row">
           <text class="row-label">顾客</text>
           <text class="row-value">{{item.customerName || '未填写'}}</text>
-          <text class="row-call" wx:if="{{item.phone}}" data-phone="{{item.phone}}" catchtap="callCustomer">📞 {{item.phone}}</text>
+          <text class="row-call" wx:if="{{item.phone}}" data-phone="{{item.phone}}" catchtap="callCustomer">{{item.phone}}</text>
           <text class="row-call disabled" wx:else>未填电话</text>
         </view>
 
@@ -52,7 +55,10 @@
         </view>
 
         <!-- 操作按钮 -->
-        <view class="order-ops">
+        <view class="order-ops" wx:if="{{item.channel === 'offline'}}">
+          <button class="btn btn-outline op-btn" data-id="{{item._id}}" bindtap="goSaleDetail">销售详情 ›</button>
+        </view>
+        <view wx:elif="{{item.status === 'paid' || item.status === 'shipped' || item.status === 'pending'}}" class="order-ops">
           <block wx:if="{{item.status === 'paid'}}">
             <button class="btn btn-primary op-btn" data-id="{{item._id}}" bindtap="onShip">发货</button>
           </block>
@@ -72,8 +78,9 @@
     </block>
 
     <!-- 空状态 -->
-    <view class="empty" wx:if="{{!loading && !list.length}}">
-      <text class="empty-icon">📦</text>
+    <view class="empty" wx:if="{{loadFailed}}" bindtap="refresh">加载失败，点击重试</view>
+    <view class="empty" wx:elif="{{!loading && !list.length}}">
+      <image class="empty-icon" src="/images/ui/box.png" mode="aspectFit" />
       暂无订单
     </view>
 
@@ -98,6 +105,7 @@
       <view class="ship-field">
         <text class="ship-label">快递单号</text>
         <input class="ship-input" placeholder="请输入快递单号" value="{{trackingNumber}}" bindinput="onTrackingInput" confirm-type="done" />
+        <view class="field-error" wx:if="{{invalidField === 'trackingNumber'}}">请填写快递单号</view>
       </view>
 
       <view class="ship-actions">

@@ -14,26 +14,6 @@ Page({
     });
   },
 
-  goProduct() {
-    wx.navigateTo({ url: '/pages/product/product' });
-  },
-
-  goSaleList() {
-    wx.navigateTo({ url: '/pages/saleList/saleList' });
-  },
-
-  goShopOrder() {
-    wx.navigateTo({ url: '/pages/shopOrder/shopOrder' });
-  },
-
-  goStats() {
-    wx.reLaunch({ url: '/pages/stats/stats' });
-  },
-
-  goCustomer() {
-    wx.reLaunch({ url: '/pages/customer/customer' });
-  },
-
   // 切换到顾客商城
   goShop() {
     app.gotoShopHome();
